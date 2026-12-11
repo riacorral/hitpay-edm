@@ -110,12 +110,12 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "left": "Right foot first",
     "right": "Left foot first",
     "choices": [
-      13,
-      88,
       75,
+      88,
+      13,
       25
     ],
-    "answer": "C"
+    "answer": "A"
   },
   {
     "id": "pair-1",
@@ -126,12 +126,12 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "left": "Yes",
     "right": "No",
     "choices": [
-      72,
       16,
-      28,
-      98
+      72,
+      98,
+      28
     ],
-    "answer": "A"
+    "answer": "B"
   },
   {
     "id": "pair-2",
@@ -142,12 +142,12 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "left": "Over",
     "right": "Under",
     "choices": [
-      90,
       10,
       4,
+      90,
       20
     ],
-    "answer": "A"
+    "answer": "C"
   },
   {
     "id": "pair-3",
@@ -190,9 +190,9 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "left": "Bundled up like a burrito 🌯",
     "right": "Sunburned like a lobster 🦞",
     "choices": [
+      92,
       17,
       9,
-      92,
       83
     ],
     "answer": "D"
@@ -206,12 +206,12 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "left": "Fashion",
     "right": "Crime",
     "choices": [
-      88,
-      28,
       72,
-      16
+      88,
+      16,
+      28
     ],
-    "answer": "C"
+    "answer": "A"
   },
   {
     "id": "pair-7",
@@ -239,9 +239,9 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "right": "Fridge",
     "choices": [
       5,
-      42,
+      95,
       58,
-      95
+      42
     ],
     "answer": "C"
   },
@@ -254,12 +254,12 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "left": "5 min early is on time!!",
     "right": "on time is on time!!",
     "choices": [
-      88,
-      16,
+      70,
       50,
-      70
+      16,
+      88
     ],
-    "answer": "C"
+    "answer": "B"
   },
   {
     "id": "pair-10",
@@ -270,12 +270,12 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "left": "Always at 100%",
     "right": "Living dangerously at 15%",
     "choices": [
-      9,
       65,
-      95,
-      35
+      9,
+      35,
+      95
     ],
-    "answer": "B"
+    "answer": "A"
   },
   {
     "id": "pair-11",
@@ -286,12 +286,12 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "left": "Yes",
     "right": "No",
     "choices": [
-      61,
-      39,
       88,
-      5
+      5,
+      61,
+      39
     ],
-    "answer": "B"
+    "answer": "D"
   },
   {
     "id": "pair-12",
@@ -303,11 +303,11 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "right": "Yes",
     "choices": [
       5,
-      30,
       46,
+      30,
       98
     ],
-    "answer": "C"
+    "answer": "B"
   },
   {
     "id": "pair-13",
@@ -318,8 +318,8 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "left": "No",
     "right": "Yes",
     "choices": [
-      5,
       84,
+      5,
       50,
       95
     ],
@@ -334,12 +334,12 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "left": "Yes",
     "right": "No",
     "choices": [
-      17,
-      98,
+      5,
       83,
-      5
+      98,
+      17
     ],
-    "answer": "C"
+    "answer": "B"
   },
   {
     "id": "pair-15",
@@ -351,11 +351,11 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "right": "No",
     "choices": [
       13,
-      5,
       42,
-      58
+      58,
+      5
     ],
-    "answer": "D"
+    "answer": "C"
   },
   {
     "id": "pair-16",
@@ -366,12 +366,12 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "left": "Fruit",
     "right": "Vegetable",
     "choices": [
-      16,
-      58,
       42,
-      84
+      16,
+      84,
+      58
     ],
-    "answer": "C"
+    "answer": "A"
   },
   {
     "id": "pair-17",
@@ -383,11 +383,11 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "right": "Get eaten 🧟",
     "choices": [
       13,
-      65,
       92,
-      35
+      35,
+      65
     ],
-    "answer": "B"
+    "answer": "D"
   },
   {
     "id": "emoji-0",
