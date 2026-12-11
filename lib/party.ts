@@ -20,6 +20,7 @@ export const PARTY_PLAYERS: string[] = [
   "Almas",
   "Ban Korh",
   "Bell",
+  "Bidya",
   "Carlos",
   "Joseph",
   "Joshua",
@@ -153,6 +154,22 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "round": "R5 Survey",
     "title": "Survey Says · Question 4",
     "kind": "choice",
+    "prompt": "Shower",
+    "left": "Morning",
+    "right": "Night",
+    "choices": [
+      3,
+      46,
+      98,
+      13
+    ],
+    "answer": "B"
+  },
+  {
+    "id": "pair-4",
+    "round": "R5 Survey",
+    "title": "Survey Says · Question 5",
+    "kind": "choice",
     "prompt": "Which goes in first?",
     "left": "Cereal first",
     "right": "Milk first",
@@ -165,9 +182,25 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "answer": "A"
   },
   {
-    "id": "pair-4",
+    "id": "pair-5",
     "round": "R5 Survey",
-    "title": "Survey Says · Question 5",
+    "title": "Survey Says · Question 6",
+    "kind": "choice",
+    "prompt": "Vacation",
+    "left": "Bundled up like a burrito 🌯",
+    "right": "Sunburned like a lobster 🦞",
+    "choices": [
+      17,
+      9,
+      92,
+      83
+    ],
+    "answer": "D"
+  },
+  {
+    "id": "pair-6",
+    "round": "R5 Survey",
+    "title": "Survey Says · Question 7",
     "kind": "choice",
     "prompt": "Socks with sandals",
     "left": "Fashion",
@@ -181,9 +214,9 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "answer": "C"
   },
   {
-    "id": "pair-5",
+    "id": "pair-7",
     "round": "R5 Survey",
-    "title": "Survey Says · Question 6",
+    "title": "Survey Says · Question 8",
     "kind": "choice",
     "prompt": "Would you rather fight…",
     "left": "100 duck-sized horses",
@@ -197,9 +230,57 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "answer": "D"
   },
   {
-    "id": "pair-6",
+    "id": "pair-8",
     "round": "R5 Survey",
-    "title": "Survey Says · Question 7",
+    "title": "Survey Says · Question 9",
+    "kind": "choice",
+    "prompt": "Ketchup goes in the…",
+    "left": "Pantry",
+    "right": "Fridge",
+    "choices": [
+      5,
+      42,
+      58,
+      95
+    ],
+    "answer": "C"
+  },
+  {
+    "id": "pair-9",
+    "round": "R5 Survey",
+    "title": "Survey Says · Question 10",
+    "kind": "choice",
+    "prompt": "Are you…",
+    "left": "5 min early is on time!!",
+    "right": "on time is on time!!",
+    "choices": [
+      88,
+      16,
+      50,
+      70
+    ],
+    "answer": "C"
+  },
+  {
+    "id": "pair-10",
+    "round": "R5 Survey",
+    "title": "Survey Says · Question 11",
+    "kind": "choice",
+    "prompt": "Phone battery",
+    "left": "Always at 100%",
+    "right": "Living dangerously at 15%",
+    "choices": [
+      9,
+      65,
+      95,
+      35
+    ],
+    "answer": "B"
+  },
+  {
+    "id": "pair-11",
+    "round": "R5 Survey",
+    "title": "Survey Says · Question 12",
     "kind": "choice",
     "prompt": "Is a hotdog a sandwich?",
     "left": "Yes",
@@ -213,9 +294,41 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "answer": "B"
   },
   {
-    "id": "pair-7",
+    "id": "pair-12",
     "round": "R5 Survey",
-    "title": "Survey Says · Question 8",
+    "title": "Survey Says · Question 13",
+    "kind": "choice",
+    "prompt": "Do you talk to your pets in a baby voice?",
+    "left": "No",
+    "right": "Yes",
+    "choices": [
+      5,
+      30,
+      46,
+      98
+    ],
+    "answer": "C"
+  },
+  {
+    "id": "pair-13",
+    "round": "R5 Survey",
+    "title": "Survey Says · Question 14",
+    "kind": "choice",
+    "prompt": "Fries dipped in a sundae?",
+    "left": "No",
+    "right": "Yes",
+    "choices": [
+      5,
+      84,
+      50,
+      95
+    ],
+    "answer": "C"
+  },
+  {
+    "id": "pair-14",
+    "round": "R5 Survey",
+    "title": "Survey Says · Question 15",
     "kind": "choice",
     "prompt": "Do you sing in the car when you're alone?",
     "left": "Yes",
@@ -229,9 +342,25 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "answer": "C"
   },
   {
-    "id": "pair-8",
+    "id": "pair-15",
     "round": "R5 Survey",
-    "title": "Survey Says · Question 9",
+    "title": "Survey Says · Question 16",
+    "kind": "choice",
+    "prompt": "Do you sleep with one foot out of the blanket?",
+    "left": "Yes",
+    "right": "No",
+    "choices": [
+      13,
+      5,
+      42,
+      58
+    ],
+    "answer": "D"
+  },
+  {
+    "id": "pair-16",
+    "round": "R5 Survey",
+    "title": "Survey Says · Question 17",
     "kind": "choice",
     "prompt": "Tomato is a…",
     "left": "Fruit",
@@ -245,9 +374,9 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "answer": "C"
   },
   {
-    "id": "pair-9",
+    "id": "pair-17",
     "round": "R5 Survey",
-    "title": "Survey Says · Question 10",
+    "title": "Survey Says · Question 18",
     "kind": "choice",
     "prompt": "During a zombie apocalypse, you would…",
     "left": "Survive 💪",
