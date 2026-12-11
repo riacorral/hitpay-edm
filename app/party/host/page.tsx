@@ -84,9 +84,33 @@ export default function PartyHost() {
     <main className="mx-auto max-w-5xl p-6 text-[#0E2859]">
       <h1 className="mb-1 text-2xl font-extrabold">Party host · phone answers</h1>
       <p className="mb-5 text-sm text-gray-600">
-        Players open <b>/party</b> on their phones. Pick the question here when it comes up on the Game Show.
+        Players open <b>/party</b> on their phones. Press ▶ Play for a round: phones count down 3‑2‑1, then questions run on the same timers as the Game Show.
       </p>
 
+      <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {PARTY_ROUNDS.map((r) => {
+          const first = PARTY_QUESTIONS.find((x) => x.round === r)!;
+          return (
+            <button
+              key={r}
+              disabled={busy}
+              onClick={() => {
+                setAutoOn(true);
+                act({ action: 'set', questionId: first.id, open: true, countdown: 3 });
+              }}
+              className="min-h-[72px] rounded-2xl bg-[#2465DE] px-4 text-left font-bold text-white"
+            >
+              ▶ Play
+              <span className="block text-sm font-semibold opacity-90">{first.title.split(' · ')[0]}</span>
+            </button>
+          );
+        })}
+      </div>
+      {q && data?.open && data.openedAt && elapsed < 0 && (
+        <p className="mb-4 rounded-2xl bg-[#FFE76A] px-5 py-4 text-2xl font-extrabold">
+          Phones counting down: {Math.ceil(-elapsed)}… move the Game Show to {q.title} on “GO”
+        </p>
+      )}
       <div className="mb-4 flex flex-wrap items-center gap-2">
         <select
           className="min-h-[44px] rounded-xl border border-gray-300 bg-white px-3"
