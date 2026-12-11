@@ -68,6 +68,14 @@ export default async function DashboardPage() {
       </nav>
 
       <main className="max-w-6xl mx-auto px-6 py-10">
+        <Link
+          href="/party"
+          className="mb-6 flex items-center justify-between gap-3 rounded-xl px-5 py-3 text-white hover:opacity-90 transition-opacity"
+          style={{ backgroundColor: '#2465DE' }}
+        >
+          <span className="text-sm font-semibold">🎄 Join the HitPay Christmas Party here</span>
+          <span className="text-sm font-semibold">Play →</span>
+        </Link>
         <div className="flex items-center justify-between mb-8">
           <div>
             <h1 className="text-2xl font-bold" style={{ color: '#002771' }}>Campaigns</h1>
