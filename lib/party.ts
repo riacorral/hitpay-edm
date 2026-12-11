@@ -50,7 +50,7 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "title": "Puzzle Tiles · Photo 1",
     "kind": "text",
     "prompt": "Whose photo is it?",
-    "answer": ""
+    "answer": "Raymond"
   },
   {
     "id": "tiles-1",
@@ -58,7 +58,7 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "title": "Puzzle Tiles · Photo 2",
     "kind": "text",
     "prompt": "Whose photo is it?",
-    "answer": ""
+    "answer": "Kok Pin"
   },
   {
     "id": "tiles-2",
@@ -66,7 +66,7 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "title": "Puzzle Tiles · Photo 3",
     "kind": "text",
     "prompt": "Whose photo is it?",
-    "answer": ""
+    "answer": "Paula"
   },
   {
     "id": "tiles-3",
@@ -74,7 +74,7 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "title": "Puzzle Tiles · Photo 4",
     "kind": "text",
     "prompt": "Whose photo is it?",
-    "answer": ""
+    "answer": "Joseph"
   },
   {
     "id": "tiles-4",
@@ -82,7 +82,7 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "title": "Puzzle Tiles · Photo 5",
     "kind": "text",
     "prompt": "Whose photo is it?",
-    "answer": ""
+    "answer": "Bell"
   },
   {
     "id": "tiles-5",
@@ -90,7 +90,15 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "title": "Puzzle Tiles · Photo 6",
     "kind": "text",
     "prompt": "Whose photo is it?",
-    "answer": ""
+    "answer": "Mikaela"
+  },
+  {
+    "id": "tiles-6",
+    "round": "R4 Tiles",
+    "title": "Puzzle Tiles · Photo 7",
+    "kind": "text",
+    "prompt": "Whose photo is it?",
+    "answer": "Aditya"
   },
   {
     "id": "pair-0",
@@ -101,10 +109,10 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "left": "Right foot first",
     "right": "Left foot first",
     "choices": [
-      22,
-      98,
-      78,
-      9
+      13,
+      88,
+      75,
+      25
     ],
     "answer": "C"
   },
@@ -114,13 +122,141 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "title": "Survey Says · Question 2",
     "kind": "choice",
     "prompt": "Pineapple on pizza?",
-    "left": "Yes, pineapple on pizza!!!",
-    "right": "No pineapple on pizza!!!",
+    "left": "Yes",
+    "right": "No",
+    "choices": [
+      72,
+      16,
+      28,
+      98
+    ],
+    "answer": "A"
+  },
+  {
+    "id": "pair-2",
+    "round": "R5 Survey",
+    "title": "Survey Says · Question 3",
+    "kind": "choice",
+    "prompt": "Toilet paper",
+    "left": "Over",
+    "right": "Under",
+    "choices": [
+      90,
+      10,
+      4,
+      20
+    ],
+    "answer": "A"
+  },
+  {
+    "id": "pair-3",
+    "round": "R5 Survey",
+    "title": "Survey Says · Question 4",
+    "kind": "choice",
+    "prompt": "Which goes in first?",
+    "left": "Cereal first",
+    "right": "Milk first",
+    "choices": [
+      90,
+      80,
+      2,
+      10
+    ],
+    "answer": "A"
+  },
+  {
+    "id": "pair-4",
+    "round": "R5 Survey",
+    "title": "Survey Says · Question 5",
+    "kind": "choice",
+    "prompt": "Socks with sandals",
+    "left": "Fashion",
+    "right": "Crime",
+    "choices": [
+      88,
+      28,
+      72,
+      16
+    ],
+    "answer": "C"
+  },
+  {
+    "id": "pair-5",
+    "round": "R5 Survey",
+    "title": "Survey Says · Question 6",
+    "kind": "choice",
+    "prompt": "Would you rather fight…",
+    "left": "100 duck-sized horses",
+    "right": "1 horse-sized duck",
+    "choices": [
+      16,
+      5,
+      95,
+      46
+    ],
+    "answer": "D"
+  },
+  {
+    "id": "pair-6",
+    "round": "R5 Survey",
+    "title": "Survey Says · Question 7",
+    "kind": "choice",
+    "prompt": "Is a hotdog a sandwich?",
+    "left": "Yes",
+    "right": "No",
+    "choices": [
+      61,
+      39,
+      88,
+      5
+    ],
+    "answer": "B"
+  },
+  {
+    "id": "pair-7",
+    "round": "R5 Survey",
+    "title": "Survey Says · Question 8",
+    "kind": "choice",
+    "prompt": "Do you sing in the car when you're alone?",
+    "left": "Yes",
+    "right": "No",
+    "choices": [
+      17,
+      98,
+      83,
+      5
+    ],
+    "answer": "C"
+  },
+  {
+    "id": "pair-8",
+    "round": "R5 Survey",
+    "title": "Survey Says · Question 9",
+    "kind": "choice",
+    "prompt": "Tomato is a…",
+    "left": "Fruit",
+    "right": "Vegetable",
+    "choices": [
+      16,
+      58,
+      42,
+      84
+    ],
+    "answer": "C"
+  },
+  {
+    "id": "pair-9",
+    "round": "R5 Survey",
+    "title": "Survey Says · Question 10",
+    "kind": "choice",
+    "prompt": "During a zombie apocalypse, you would…",
+    "left": "Survive 💪",
+    "right": "Get eaten 🧟",
     "choices": [
       13,
-      71,
-      95,
-      29
+      65,
+      92,
+      35
     ],
     "answer": "B"
   },
