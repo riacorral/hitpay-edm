@@ -122,12 +122,22 @@ export default function PartyPlayer() {
             </p>
             {!state ? (
               <p className="py-16 text-center text-2xl font-bold">Connecting…</p>
-            ) : !q ? (
-              <p className="py-16 text-center text-2xl font-bold leading-snug">
-                Hang tight! 🎄
-                <br />
-                The next solo question will pop up here.
-              </p>
+            ) : !q || !isOpen ? (
+              <div className="py-16 text-center">
+                <p className="text-2xl font-bold leading-snug">
+                  Hang tight! 🎄
+                  <br />
+                  The next question will pop up here.
+                </p>
+                {q && mine && q.kind !== 'buzz' && (
+                  <p className="mt-6 inline-block rounded-xl bg-[#BFF3DC] px-4 py-3 text-[15px]">
+                    Your last answer: <b>{mine}</b>
+                  </p>
+                )}
+                {q && mine && q.kind === 'buzz' && (
+                  <p className="mt-6 inline-block rounded-xl bg-[#BFF3DC] px-4 py-3 text-[15px]">You’re in the sing queue 🎤</p>
+                )}
+              </div>
             ) : (
               <>
                 <div className="mb-1 flex items-center justify-between gap-3">
