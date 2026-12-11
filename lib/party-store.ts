@@ -110,12 +110,14 @@ export async function getMyAnswers(qid: string, email: string): Promise<AnswerRo
 }
 
 export async function resetAll() {
+  // Back to the waiting screen first, so phones and host reset straight away even if clean-up is slow
+  await setState({ questionId: null, open: false, opened: {} });
+  await setPoints({});
   const s = await storage();
-  for (const folder of ['ans', 'state', 'points', 'players']) {
+  for (const folder of ['ans', 'players']) {
     const files = await listAll(folder);
     for (let i = 0; i < files.length; i += 500) {
       await s.remove(files.slice(i, i + 500).map((f) => `${folder}/${f.name}`));
     }
   }
-  await setState({ questionId: null, open: false, opened: {} });
 }
