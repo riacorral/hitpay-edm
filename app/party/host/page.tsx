@@ -1,0 +1,169 @@
+'use client';
+
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { PARTY_PLAYERS, PARTY_QUESTIONS, PARTY_ROUNDS, findQuestion } from '@/lib/party';
+
+type Answer = { id: number; question_id: string; name: string; answer: string; points: number; updated_at: string };
+type HostData = { questionId: string | null; open: boolean; answers: Answer[] };
+
+export default function PartyHost() {
+  const [data, setData] = useState<HostData | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  const load = useCallback(async () => {
+    try {
+      const res = await fetch('/api/party/host', { cache: 'no-store' });
+      if (res.ok) setData(await res.json());
+    } catch {}
+  }, []);
+
+  useEffect(() => {
+    load();
+    const t = setInterval(load, 2000);
+    return () => clearInterval(t);
+  }, [load]);
+
+  const act = async (body: Record<string, unknown>) => {
+    setBusy(true);
+    try {
+      await fetch('/api/party/host', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      await load();
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const q = findQuestion(data?.questionId);
+  const idx = q ? PARTY_QUESTIONS.findIndex((x) => x.id === q.id) : -1;
+  const current = (data?.answers ?? []).filter((a) => a.question_id === data?.questionId);
+
+  // Solo totals per player per round, for copying into the Game Show solo scores
+  const totals = useMemo(() => {
+    const t: Record<string, number[]> = {};
+    PARTY_PLAYERS.forEach((n) => (t[n] = PARTY_ROUNDS.map(() => 0)));
+    for (const a of data?.answers ?? []) {
+      const r = PARTY_ROUNDS.indexOf(findQuestion(a.question_id)?.round as (typeof PARTY_ROUNDS)[number]);
+      if (r >= 0 && t[a.name]) t[a.name][r] += a.points;
+    }
+    return Object.entries(t)
+      .map(([n, r]) => ({ n, r, sum: r.reduce((x, y) => x + y, 0) }))
+      .sort((a, b) => b.sum - a.sum || a.n.localeCompare(b.n));
+  }, [data]);
+
+  const go = (i: number) => {
+    const next = PARTY_QUESTIONS[Math.max(0, Math.min(PARTY_QUESTIONS.length - 1, i))];
+    act({ action: 'set', questionId: next.id, open: true });
+  };
+
+  return (
+    <main className="mx-auto max-w-5xl p-6 text-[#0E2859]">
+      <h1 className="mb-1 text-2xl font-extrabold">Party host · phone answers</h1>
+      <p className="mb-5 text-sm text-gray-600">
+        Players open <b>/party</b> on their phones. Pick the question here when it comes up on the Game Show.
+      </p>
+
+      <div className="mb-4 flex flex-wrap items-center gap-2">
+        <select
+          className="min-h-[44px] rounded-xl border border-gray-300 bg-white px-3"
+          value={data?.questionId ?? ''}
+          onChange={(e) => (e.target.value ? act({ action: 'set', questionId: e.target.value, open: true }) : act({ action: 'set', questionId: null, open: false }))}
+        >
+          <option value="">— Waiting screen —</option>
+          {PARTY_QUESTIONS.map((x) => (
+            <option key={x.id} value={x.id}>
+              {x.title}
+            </option>
+          ))}
+        </select>
+        <button disabled={busy} onClick={() => go(idx - 1)} className="min-h-[44px] rounded-xl border border-gray-300 bg-white px-4 font-semibold">
+          ← Prev
+        </button>
+        <button disabled={busy} onClick={() => go(idx + 1)} className="min-h-[44px] rounded-xl bg-[#2465DE] px-4 font-semibold text-white">
+          Next →
+        </button>
+        {q && (
+          <button
+            disabled={busy}
+            onClick={() => act({ action: 'set', questionId: q.id, open: !data?.open })}
+            className={`min-h-[44px] rounded-xl px-4 font-semibold ${data?.open ? 'bg-[#FFE76A]' : 'bg-gray-200'}`}
+          >
+            {data?.open ? '🔓 Open · tap to lock' : '🔒 Locked · tap to reopen'}
+          </button>
+        )}
+      </div>
+
+      {q && (
+        <section className="mb-8 rounded-2xl border border-gray-200 bg-white p-5">
+          <p className="text-xs font-extrabold uppercase tracking-[0.15em] text-[#2465DE]">{q.title}</p>
+          <p className="mb-1 text-lg font-bold">
+            {q.prompt} {q.emoji}
+          </p>
+          {q.answer && <p className="mb-4 text-sm text-gray-600">Answer: <b>{q.answer}</b></p>}
+          <p className="mb-2 font-bold">📱 {current.length} answer{current.length === 1 ? '' : 's'}</p>
+          {current.length === 0 ? (
+            <p className="text-sm text-gray-500">No answers yet.</p>
+          ) : (
+            <div className="grid gap-1.5">
+              {current.map((a) => (
+                <div
+                  key={a.id}
+                  className={`grid grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)_auto] items-center gap-3 rounded-xl border px-3 py-2 ${a.points > 0 ? 'border-green-300 bg-green-50' : 'border-gray-200'}`}
+                >
+                  <b>{a.name}</b>
+                  <span className="break-words">{a.answer}</span>
+                  <span className="flex items-center gap-1">
+                    {[0, 1, 2, 3].map((p) => (
+                      <button
+                        key={p}
+                        onClick={() => act({ action: 'points', id: a.id, points: p })}
+                        className={`h-9 w-9 rounded-lg text-sm font-bold ${a.points === p ? 'bg-[#2465DE] text-white' : 'bg-gray-100'}`}
+                      >
+                        {p}
+                      </button>
+                    ))}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+          {q.kind === 'choice' && <p className="mt-3 text-xs text-gray-500">Survey Says scores itself: right letter = 1 pt.</p>}
+        </section>
+      )}
+
+      <h2 className="mb-2 text-xl font-extrabold">Solo totals</h2>
+      <div className="overflow-x-auto rounded-2xl border border-gray-200 bg-white">
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="border-b text-left">
+              <th className="px-3 py-2">Player</th>
+              {PARTY_ROUNDS.map((r) => (
+                <th key={r} className="px-3 py-2 text-right">{r}</th>
+              ))}
+              <th className="px-3 py-2 text-right">Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            {totals.map((t) => (
+              <tr key={t.n} className="border-b last:border-0">
+                <td className="px-3 py-1.5 font-semibold">{t.n}</td>
+                {t.r.map((v, i) => (
+                  <td key={i} className="px-3 py-1.5 text-right tabular-nums">{v}</td>
+                ))}
+                <td className="px-3 py-1.5 text-right font-bold tabular-nums">{t.sum}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <button
+        onClick={() => {
+          if (window.confirm('Delete every answer and start fresh?')) act({ action: 'reset' });
+        }}
+        className="mt-6 text-sm text-red-700 underline"
+      >
+        Reset all answers (after testing)
+      </button>
+    </main>
+  );
+}
