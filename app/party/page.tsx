@@ -220,8 +220,8 @@ export default function PartyPlayer() {
                 {error && <p className="mt-4 rounded-xl bg-red-100 px-4 py-3 text-[15px] text-red-800">{error}</p>}
                 {q.kind !== 'buzz' &&
                   (mine ? (
-                    <p className="mt-4 rounded-xl bg-[#BFF3DC] px-4 py-3 text-[15px]">
-                      {isOpen ? 'Got it! ' : 'Locked in. '}Your answer: <b>{mine}</b>
+                    <p className="mt-4 rounded-xl bg-[#EEF3FD] px-4 py-3 text-[15px]">
+                      Your answer: <b>{mine}</b>
                     </p>
                   ) : !isOpen ? (
                     <p className="mt-4 rounded-xl bg-[#BFF3DC] px-4 py-3 text-[15px]">Answers are closed for this one.</p>
