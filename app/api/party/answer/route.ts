@@ -5,6 +5,7 @@ import { addAnswer, getMyAnswers, getState } from '@/lib/party-store';
 
 /** A player submits (or changes) their answer while the question's window is open. */
 export async function POST(req: NextRequest) {
+  const now = Date.now(); // time the answer arrived, before any slow storage calls
   const session = await auth();
   const email = session?.user?.email;
   if (!email) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -19,9 +20,8 @@ export async function POST(req: NextRequest) {
   }
 
   const state = await getState();
-  const now = Date.now();
   const openedAt = state.openedAt ?? 0;
-  if (!state.open || state.questionId !== questionId || now < openedAt - 500 || now > openedAt + q.window * 1000 + 1500) {
+  if (!state.open || state.questionId !== questionId || now < openedAt - 500 || now > openedAt + q.window * 1000 + 2500) {
     return NextResponse.json({ error: 'Time’s up for this one!' }, { status: 409 });
   }
   // Sing buzzer: first tap counts, later taps don't move you down the queue
