@@ -172,7 +172,7 @@ export default function PartyHost() {
               : q.kind === 'buzz'
                 ? 'First to tap gets the screen. Ask title (1), singer (1), sing it (+1), then set their points.'
                 : q.round === 'R4 Tiles'
-                  ? 'Right names score themselves: 3 pts with 0–3 tiles open, 2 with 4–6, 1 with 7–9 (one flips every 2s). Tap a number to override.'
+                  ? 'Right names score themselves: fastest correct 3 pts, other correct 1 pt, 0 for your own photo. Tap a number to override.'
                   : 'Right titles score themselves (easy 1, difficult 2, hard 3, bonus 1). Tap a number to override.'}
           </p>
         </section>
