@@ -65,6 +65,9 @@ export default function PartyPlayer() {
 
   const send = async (answer: string) => {
     if (!state?.questionId || !name || !answer.trim()) return;
+    try {
+      navigator.vibrate?.(30);
+    } catch {}
     setSending(true);
     setError('');
     try {
@@ -207,7 +210,7 @@ export default function PartyPlayer() {
                     />
                     <button
                       disabled={sending || !draft.trim()}
-                      className="min-h-[54px] w-full rounded-2xl bg-[#2465DE] text-lg font-bold text-white disabled:opacity-50"
+                      className="min-h-[54px] w-full cursor-pointer rounded-2xl bg-[#2465DE] transition active:scale-95 text-lg font-bold text-white disabled:opacity-50"
                     >
                       {sending ? 'Sending…' : mine ? 'Change answer' : 'Send'}
                     </button>
