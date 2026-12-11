@@ -25,6 +25,19 @@ export async function GET() {
     return { id: key, question_id: v.qid, name: v.name, answer: v.a, points: points[key] ?? auto, auto, t: v.t, openedAt: opened[v.qid] ?? null };
   });
   answers.sort((a, b) => a.t - b.t);
+  // Puzzle Tiles: fastest correct answer 3 pts, other correct answers 1, nothing for your own photo
+  const fastest = new Set<string>();
+  for (const a of answers) {
+    const q = findQuestion(a.question_id);
+    if (!q || q.round !== 'R4 Tiles') continue;
+    if (a.name === q.answer) {
+      a.auto = 0;
+    } else if (a.auto > 0 && !fastest.has(a.question_id)) {
+      fastest.add(a.question_id);
+      a.auto = 3;
+    }
+    if (points[a.id] === undefined) a.points = a.auto;
+  }
   return NextResponse.json(
     { questionId: state.questionId, open: state.open, openedAt: state.openedAt ?? null, serverNow: Date.now(), answers },
     { headers: { 'Cache-Control': 'no-store' } }

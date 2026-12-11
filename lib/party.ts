@@ -1104,12 +1104,9 @@ export function isCorrect(q: PartyQuestion, answer: string): boolean {
   return false;
 }
 
-/** Points a correct answer earns. Tiles pay by how many tiles were open when it was sent (one flips every 2s). */
+/** Points a correct answer earns (Tiles: 1 here; the fastest correct gets 3, owners get 0, in the host route). */
 export function pointsFor(q: PartyQuestion, answer: string, sentAt: number, openedAt: number | undefined): number {
   if (!isCorrect(q, answer)) return 0;
-  if (q.round === 'R4 Tiles') {
-    const open = Math.max(0, Math.floor((sentAt - (openedAt ?? sentAt)) / 2000));
-    return open <= 3 ? 3 : open <= 6 ? 2 : 1;
-  }
+  if (q.round === 'R4 Tiles') return 1; // host route upgrades the fastest correct answer to 3
   return q.pts;
 }
