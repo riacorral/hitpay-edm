@@ -155,8 +155,7 @@ export default function PartyPlayer() {
                     {isOpen ? `${left}s` : 'Time!'}
                   </span>
                 </div>
-                <h1 className="mb-4 text-3xl font-extrabold leading-tight">{q.prompt}</h1>
-                {q.emoji && <p className="mb-4 text-4xl leading-snug">{q.emoji}</p>}
+                <h1 className="mb-4 text-3xl font-extrabold leading-tight">{q.kind === 'choice' ? q.prompt : q.kind === 'buzz' ? 'Know this song?' : q.prompt}</h1>
 
                 {q.kind === 'choice' && q.choices ? (
                   <>

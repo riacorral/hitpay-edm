@@ -9,10 +9,8 @@ type HostData = { questionId: string | null; open: boolean; openedAt: number | n
 export default function PartyHost() {
   const [data, setData] = useState<HostData | null>(null);
   const [busy, setBusy] = useState(false);
-  const [autoOn, setAutoOn] = useState(true);
   const [now, setNow] = useState(Date.now());
   const skew = useRef(0);
-  const advancedFor = useRef<string | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -51,16 +49,7 @@ export default function PartyHost() {
   const elapsed = data?.openedAt ? (now + skew.current - data.openedAt) / 1000 : 0;
   const left = q && data?.open && data.openedAt ? Math.max(0, Math.ceil(q.window - elapsed)) : 0;
 
-  // Auto-next: same schedule as the Game Show (answer window + hold), within the round only
-  useEffect(() => {
-    if (!autoOn || !q || q.hold == null || !data?.open || !data.openedAt || busy) return;
-    if (elapsed < q.window + q.hold || advancedFor.current === `${q.id}@${data.openedAt}`) return;
-    advancedFor.current = `${q.id}@${data.openedAt}`;
-    const nx = PARTY_QUESTIONS[idx + 1];
-    if (nx && nx.round === q.round) act({ action: 'set', questionId: nx.id, open: true });
-    else act({ action: 'set', questionId: null, open: false });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [now]);
+
 
   // Solo totals per player per round, for copying into the Game Show solo scores
   const totals = useMemo(() => {
@@ -84,7 +73,7 @@ export default function PartyHost() {
     <main className="mx-auto max-w-5xl p-6 text-[#0E2859]">
       <h1 className="mb-1 text-2xl font-extrabold">Party host · phone answers</h1>
       <p className="mb-5 text-sm text-gray-600">
-        Players open <b>/party</b> on their phones. Press ▶ Play for a round: phones count down 3‑2‑1, then questions run on the same timers as the Game Show.
+        Players open <b>/party</b> on their phones. Click <b>Next question</b> here at the same time as → on the Game Show. Phones get 10 seconds to answer (Tune: tap to sing, no limit).
       </p>
 
       <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -95,22 +84,16 @@ export default function PartyHost() {
               key={r}
               disabled={busy}
               onClick={() => {
-                setAutoOn(true);
-                act({ action: 'set', questionId: first.id, open: true, countdown: 3 });
+                act({ action: 'set', questionId: first.id, open: true });
               }}
               className="min-h-[72px] rounded-2xl bg-[#2465DE] px-4 text-left font-bold text-white"
             >
-              ▶ Play
+              ▶ Start
               <span className="block text-sm font-semibold opacity-90">{first.title.split(' · ')[0]}</span>
             </button>
           );
         })}
       </div>
-      {q && data?.open && data.openedAt && elapsed < 0 && (
-        <p className="mb-4 rounded-2xl bg-[#FFE76A] px-5 py-4 text-2xl font-extrabold">
-          Phones counting down: {Math.ceil(-elapsed)}… move the Game Show to {q.title} on “GO”
-        </p>
-      )}
       <div className="mb-4 flex flex-wrap items-center gap-2">
         <select
           className="min-h-[44px] rounded-xl border border-gray-300 bg-white px-3"
@@ -125,16 +108,10 @@ export default function PartyHost() {
           ))}
         </select>
         <button disabled={busy} onClick={() => go(idx - 1)} className="min-h-[44px] rounded-xl border border-gray-300 bg-white px-4 font-semibold">
-          ← Prev
+          ← Prev question
         </button>
         <button disabled={busy} onClick={() => go(idx + 1)} className="min-h-[44px] rounded-xl bg-[#2465DE] px-4 font-semibold text-white">
-          Next →
-        </button>
-        <button
-          onClick={() => setAutoOn((v) => !v)}
-          className={`min-h-[44px] rounded-xl px-4 font-semibold ${autoOn ? 'bg-[#BFF3DC]' : 'bg-gray-200'}`}
-        >
-          {autoOn ? '⏩ Auto-next on' : '⏸ Auto-next off'}
+          Next question →
         </button>
         {q && (
           <button
