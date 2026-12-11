@@ -73,7 +73,7 @@ export default function PartyHost() {
     <main className="mx-auto max-w-5xl p-6 text-[#0E2859]">
       <h1 className="mb-1 text-2xl font-extrabold">Party host · phone answers</h1>
       <p className="mb-5 text-sm text-gray-600">
-        Players open <b>/party</b> on their phones. Click <b>Next question</b> here at the same time as → on the Game Show. Phones get 10 seconds to answer (Tune: tap to sing, no limit).
+        Players open <b>/party</b> on their phones. Click <b>Next question</b> here at the same time as → on the Game Show. Phones get 20 seconds to answer, or press ⏹ Stop answers sooner. Nothing moves on by itself (Tune: tap to sing, no limit).
       </p>
 
       <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -119,7 +119,7 @@ export default function PartyHost() {
             onClick={() => act({ action: 'set', questionId: q.id, open: !data?.open })}
             className={`min-h-[44px] rounded-xl px-4 font-semibold ${data?.open ? 'bg-[#FFE76A]' : 'bg-gray-200'}`}
           >
-            {data?.open ? (left > 0 ? `🔓 ${left}s left · tap to lock` : '⏱ Time’s up · tap to lock') : '🔒 Locked · tap to reopen (restarts timer)'}
+            {data?.open ? (left > 0 ? `⏹ Stop answers (${left}s left)` : '⏱ Time’s up') : '▶ Reopen answers (restarts 20s)'}
           </button>
         )}
       </div>
@@ -172,7 +172,7 @@ export default function PartyHost() {
               : q.kind === 'buzz'
                 ? 'First to tap gets the screen. Ask title (1), singer (1), sing it (+1), then set their points.'
                 : q.round === 'R4 Tiles'
-                  ? 'Right names score themselves: 3 pts with 0–3 tiles open, 2 with 4–6, 1 with 7–9. Tap a number to override.'
+                  ? 'Right names score themselves: 3 pts with 0–3 tiles open, 2 with 4–6, 1 with 7–9 (one flips every 2s). Tap a number to override.'
                   : 'Right titles score themselves (easy 1, difficult 2, hard 3, bonus 1). Tap a number to override.'}
           </p>
         </section>
