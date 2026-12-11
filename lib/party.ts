@@ -20,6 +20,7 @@ export const PARTY_PLAYERS: string[] = [
   "Almas",
   "Ban Korh",
   "Bell",
+  "Bidya",
   "Carlos",
   "Joseph",
   "Joshua",
@@ -109,12 +110,12 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "left": "Right foot first",
     "right": "Left foot first",
     "choices": [
-      13,
-      88,
       75,
+      88,
+      13,
       25
     ],
-    "answer": "C"
+    "answer": "A"
   },
   {
     "id": "pair-1",
@@ -125,12 +126,12 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "left": "Yes",
     "right": "No",
     "choices": [
-      72,
       16,
-      28,
-      98
+      72,
+      98,
+      28
     ],
-    "answer": "A"
+    "answer": "B"
   },
   {
     "id": "pair-2",
@@ -141,17 +142,33 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "left": "Over",
     "right": "Under",
     "choices": [
-      90,
       10,
       4,
+      90,
       20
     ],
-    "answer": "A"
+    "answer": "C"
   },
   {
     "id": "pair-3",
     "round": "R5 Survey",
     "title": "Survey Says · Question 4",
+    "kind": "choice",
+    "prompt": "Shower",
+    "left": "Morning",
+    "right": "Night",
+    "choices": [
+      3,
+      46,
+      98,
+      13
+    ],
+    "answer": "B"
+  },
+  {
+    "id": "pair-4",
+    "round": "R5 Survey",
+    "title": "Survey Says · Question 5",
     "kind": "choice",
     "prompt": "Which goes in first?",
     "left": "Cereal first",
@@ -165,25 +182,41 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "answer": "A"
   },
   {
-    "id": "pair-4",
+    "id": "pair-5",
     "round": "R5 Survey",
-    "title": "Survey Says · Question 5",
+    "title": "Survey Says · Question 6",
+    "kind": "choice",
+    "prompt": "Vacation",
+    "left": "Bundled up like a burrito 🌯",
+    "right": "Sunburned like a lobster 🦞",
+    "choices": [
+      92,
+      17,
+      9,
+      83
+    ],
+    "answer": "D"
+  },
+  {
+    "id": "pair-6",
+    "round": "R5 Survey",
+    "title": "Survey Says · Question 7",
     "kind": "choice",
     "prompt": "Socks with sandals",
     "left": "Fashion",
     "right": "Crime",
     "choices": [
-      88,
-      28,
       72,
-      16
+      88,
+      16,
+      28
     ],
-    "answer": "C"
+    "answer": "A"
   },
   {
-    "id": "pair-5",
+    "id": "pair-7",
     "round": "R5 Survey",
-    "title": "Survey Says · Question 6",
+    "title": "Survey Says · Question 8",
     "kind": "choice",
     "prompt": "Would you rather fight…",
     "left": "100 duck-sized horses",
@@ -197,50 +230,18 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "answer": "D"
   },
   {
-    "id": "pair-6",
-    "round": "R5 Survey",
-    "title": "Survey Says · Question 7",
-    "kind": "choice",
-    "prompt": "Is a hotdog a sandwich?",
-    "left": "Yes",
-    "right": "No",
-    "choices": [
-      61,
-      39,
-      88,
-      5
-    ],
-    "answer": "B"
-  },
-  {
-    "id": "pair-7",
-    "round": "R5 Survey",
-    "title": "Survey Says · Question 8",
-    "kind": "choice",
-    "prompt": "Do you sing in the car when you're alone?",
-    "left": "Yes",
-    "right": "No",
-    "choices": [
-      17,
-      98,
-      83,
-      5
-    ],
-    "answer": "C"
-  },
-  {
     "id": "pair-8",
     "round": "R5 Survey",
     "title": "Survey Says · Question 9",
     "kind": "choice",
-    "prompt": "Tomato is a…",
-    "left": "Fruit",
-    "right": "Vegetable",
+    "prompt": "Ketchup goes in the…",
+    "left": "Pantry",
+    "right": "Fridge",
     "choices": [
-      16,
+      5,
+      95,
       58,
-      42,
-      84
+      42
     ],
     "answer": "C"
   },
@@ -249,16 +250,144 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "round": "R5 Survey",
     "title": "Survey Says · Question 10",
     "kind": "choice",
+    "prompt": "Are you…",
+    "left": "5 min early is on time!!",
+    "right": "on time is on time!!",
+    "choices": [
+      70,
+      50,
+      16,
+      88
+    ],
+    "answer": "B"
+  },
+  {
+    "id": "pair-10",
+    "round": "R5 Survey",
+    "title": "Survey Says · Question 11",
+    "kind": "choice",
+    "prompt": "Phone battery",
+    "left": "Always at 100%",
+    "right": "Living dangerously at 15%",
+    "choices": [
+      65,
+      9,
+      35,
+      95
+    ],
+    "answer": "A"
+  },
+  {
+    "id": "pair-11",
+    "round": "R5 Survey",
+    "title": "Survey Says · Question 12",
+    "kind": "choice",
+    "prompt": "Is a hotdog a sandwich?",
+    "left": "Yes",
+    "right": "No",
+    "choices": [
+      88,
+      5,
+      61,
+      39
+    ],
+    "answer": "D"
+  },
+  {
+    "id": "pair-12",
+    "round": "R5 Survey",
+    "title": "Survey Says · Question 13",
+    "kind": "choice",
+    "prompt": "Do you talk to your pets in a baby voice?",
+    "left": "No",
+    "right": "Yes",
+    "choices": [
+      5,
+      46,
+      30,
+      98
+    ],
+    "answer": "B"
+  },
+  {
+    "id": "pair-13",
+    "round": "R5 Survey",
+    "title": "Survey Says · Question 14",
+    "kind": "choice",
+    "prompt": "Fries dipped in a sundae?",
+    "left": "No",
+    "right": "Yes",
+    "choices": [
+      84,
+      5,
+      50,
+      95
+    ],
+    "answer": "C"
+  },
+  {
+    "id": "pair-14",
+    "round": "R5 Survey",
+    "title": "Survey Says · Question 15",
+    "kind": "choice",
+    "prompt": "Do you sing in the car when you're alone?",
+    "left": "Yes",
+    "right": "No",
+    "choices": [
+      5,
+      83,
+      98,
+      17
+    ],
+    "answer": "B"
+  },
+  {
+    "id": "pair-15",
+    "round": "R5 Survey",
+    "title": "Survey Says · Question 16",
+    "kind": "choice",
+    "prompt": "Do you sleep with one foot out of the blanket?",
+    "left": "Yes",
+    "right": "No",
+    "choices": [
+      13,
+      42,
+      58,
+      5
+    ],
+    "answer": "C"
+  },
+  {
+    "id": "pair-16",
+    "round": "R5 Survey",
+    "title": "Survey Says · Question 17",
+    "kind": "choice",
+    "prompt": "Tomato is a…",
+    "left": "Fruit",
+    "right": "Vegetable",
+    "choices": [
+      42,
+      16,
+      84,
+      58
+    ],
+    "answer": "A"
+  },
+  {
+    "id": "pair-17",
+    "round": "R5 Survey",
+    "title": "Survey Says · Question 18",
+    "kind": "choice",
     "prompt": "During a zombie apocalypse, you would…",
     "left": "Survive 💪",
     "right": "Get eaten 🧟",
     "choices": [
       13,
-      65,
       92,
-      35
+      35,
+      65
     ],
-    "answer": "B"
+    "answer": "D"
   },
   {
     "id": "emoji-0",
