@@ -2,6 +2,12 @@
 
 import { signIn } from 'next-auth/react';
 
+// Only /party paths may be returned to; everything else goes to the dashboard as before
+function returnTo() {
+  const cb = new URLSearchParams(window.location.search).get('callbackUrl') ?? '';
+  return /^\/party(\/host)?$/.test(cb) ? cb : '/dashboard';
+}
+
 export default function SignInPage() {
   return (
     <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: '#F9F9F6' }}>
@@ -22,7 +28,7 @@ export default function SignInPage() {
         </div>
 
         <button
-          onClick={() => signIn('google', { callbackUrl: '/dashboard' })}
+          onClick={() => signIn('google', { callbackUrl: returnTo() })}
           className="w-full flex items-center justify-center gap-3 border border-gray-200 rounded-lg px-4 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
         >
           <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
