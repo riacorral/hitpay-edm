@@ -36,7 +36,7 @@ export default function PartyHost() {
   const act = async (body: Record<string, unknown>) => {
     setBusy(true);
     try {
-      await fetch('/api/party/host', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      await fetch('/api/party/host', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...body, v: 3 }) });
       await load();
     } finally {
       setBusy(false);
