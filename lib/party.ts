@@ -220,11 +220,10 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "title": "Puzzle Tiles · Photo 12",
     "kind": "text",
     "prompt": "Whose photo is it?",
-    "answer": "Steph",
+    "answer": "Paul",
     "aliases": [
-      "steph",
-      "shi tong",
-      "shitong"
+      "paul",
+      "preetpall"
     ],
     "window": 3600,
     "hold": null,
@@ -236,10 +235,9 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "title": "Puzzle Tiles · Photo 13",
     "kind": "text",
     "prompt": "Whose photo is it?",
-    "answer": "Paul",
+    "answer": "Lana",
     "aliases": [
-      "paul",
-      "preetpall"
+      "lana"
     ],
     "window": 3600,
     "hold": null,
@@ -251,9 +249,9 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "title": "Puzzle Tiles · Photo 14",
     "kind": "text",
     "prompt": "Whose photo is it?",
-    "answer": "Lana",
+    "answer": "Son",
     "aliases": [
-      "lana"
+      "son"
     ],
     "window": 3600,
     "hold": null,
@@ -265,9 +263,9 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "title": "Puzzle Tiles · Photo 15",
     "kind": "text",
     "prompt": "Whose photo is it?",
-    "answer": "Son",
+    "answer": "Rose",
     "aliases": [
-      "son"
+      "rose"
     ],
     "window": 3600,
     "hold": null,
@@ -279,9 +277,9 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "title": "Puzzle Tiles · Photo 16",
     "kind": "text",
     "prompt": "Whose photo is it?",
-    "answer": "Rose",
+    "answer": "Bidya",
     "aliases": [
-      "rose"
+      "bidya"
     ],
     "window": 3600,
     "hold": null,
@@ -293,9 +291,9 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "title": "Puzzle Tiles · Photo 17",
     "kind": "text",
     "prompt": "Whose photo is it?",
-    "answer": "Bidya",
+    "answer": "Taras",
     "aliases": [
-      "bidya"
+      "taras"
     ],
     "window": 3600,
     "hold": null,
@@ -307,9 +305,9 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "title": "Puzzle Tiles · Photo 18",
     "kind": "text",
     "prompt": "Whose photo is it?",
-    "answer": "Taras",
+    "answer": "Michelle",
     "aliases": [
-      "taras"
+      "michelle"
     ],
     "window": 3600,
     "hold": null,
@@ -321,9 +319,9 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "title": "Puzzle Tiles · Photo 19",
     "kind": "text",
     "prompt": "Whose photo is it?",
-    "answer": "Michelle",
+    "answer": "Quy T",
     "aliases": [
-      "michelle"
+      "quy"
     ],
     "window": 3600,
     "hold": null,
@@ -335,9 +333,9 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "title": "Puzzle Tiles · Photo 20",
     "kind": "text",
     "prompt": "Whose photo is it?",
-    "answer": "Quy T",
+    "answer": "Thaisa",
     "aliases": [
-      "quy"
+      "thaisa"
     ],
     "window": 3600,
     "hold": null,
@@ -349,9 +347,9 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "title": "Puzzle Tiles · Photo 21",
     "kind": "text",
     "prompt": "Whose photo is it?",
-    "answer": "Thaisa",
+    "answer": "Agfa",
     "aliases": [
-      "thaisa"
+      "agfa"
     ],
     "window": 3600,
     "hold": null,
@@ -363,9 +361,9 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "title": "Puzzle Tiles · Photo 22",
     "kind": "text",
     "prompt": "Whose photo is it?",
-    "answer": "Agfa",
+    "answer": "Rizqi",
     "aliases": [
-      "agfa"
+      "rizqi"
     ],
     "window": 3600,
     "hold": null,
@@ -377,9 +375,9 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "title": "Puzzle Tiles · Photo 23",
     "kind": "text",
     "prompt": "Whose photo is it?",
-    "answer": "Rizqi",
+    "answer": "Ryan",
     "aliases": [
-      "rizqi"
+      "ryan"
     ],
     "window": 3600,
     "hold": null,
@@ -391,20 +389,6 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "title": "Puzzle Tiles · Photo 24",
     "kind": "text",
     "prompt": "Whose photo is it?",
-    "answer": "Ryan",
-    "aliases": [
-      "ryan"
-    ],
-    "window": 3600,
-    "hold": null,
-    "pts": 3
-  },
-  {
-    "id": "tiles-24",
-    "round": "R4 Tiles",
-    "title": "Puzzle Tiles · Photo 25",
-    "kind": "text",
-    "prompt": "Whose photo is it?",
     "answer": "Almas",
     "aliases": [
       "almas"
@@ -414,9 +398,9 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "pts": 3
   },
   {
-    "id": "tiles-25",
+    "id": "tiles-24",
     "round": "R4 Tiles",
-    "title": "Puzzle Tiles · Photo 26",
+    "title": "Puzzle Tiles · Photo 25",
     "kind": "text",
     "prompt": "Whose photo is it?",
     "answer": "Ban Korh",
@@ -430,9 +414,9 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "pts": 3
   },
   {
-    "id": "tiles-26",
+    "id": "tiles-25",
     "round": "R4 Tiles",
-    "title": "Puzzle Tiles · Photo 27",
+    "title": "Puzzle Tiles · Photo 26",
     "kind": "text",
     "prompt": "Whose photo is it?",
     "answer": "Aditya",
@@ -600,25 +584,6 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "round": "R5 Survey",
     "title": "Survey Says · Question 9",
     "kind": "choice",
-    "prompt": "Ketchup goes in the…",
-    "left": "Pantry",
-    "right": "Fridge",
-    "choices": [
-      5,
-      95,
-      58,
-      42
-    ],
-    "answer": "C",
-    "window": 3600,
-    "hold": null,
-    "pts": 1
-  },
-  {
-    "id": "pair-9",
-    "round": "R5 Survey",
-    "title": "Survey Says · Question 10",
-    "kind": "choice",
     "prompt": "Are you…",
     "left": "5 min early is on time!!",
     "right": "on time is on time!!",
@@ -634,9 +599,9 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "pts": 1
   },
   {
-    "id": "pair-10",
+    "id": "pair-9",
     "round": "R5 Survey",
-    "title": "Survey Says · Question 11",
+    "title": "Survey Says · Question 10",
     "kind": "choice",
     "prompt": "Phone battery",
     "left": "Always at 100%",
@@ -653,9 +618,9 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "pts": 1
   },
   {
-    "id": "pair-11",
+    "id": "pair-10",
     "round": "R5 Survey",
-    "title": "Survey Says · Question 12",
+    "title": "Survey Says · Question 11",
     "kind": "choice",
     "prompt": "Is a hotdog a sandwich?",
     "left": "Yes",
@@ -672,9 +637,9 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "pts": 1
   },
   {
-    "id": "pair-12",
+    "id": "pair-11",
     "round": "R5 Survey",
-    "title": "Survey Says · Question 13",
+    "title": "Survey Says · Question 12",
     "kind": "choice",
     "prompt": "Do you talk to your pets in a baby voice?",
     "left": "No",
@@ -691,9 +656,9 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "pts": 1
   },
   {
-    "id": "pair-13",
+    "id": "pair-12",
     "round": "R5 Survey",
-    "title": "Survey Says · Question 14",
+    "title": "Survey Says · Question 13",
     "kind": "choice",
     "prompt": "Fries dipped in a sundae?",
     "left": "No",
@@ -710,9 +675,9 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "pts": 1
   },
   {
-    "id": "pair-14",
+    "id": "pair-13",
     "round": "R5 Survey",
-    "title": "Survey Says · Question 15",
+    "title": "Survey Says · Question 14",
     "kind": "choice",
     "prompt": "Do you sing in the car when you're alone?",
     "left": "Yes",
@@ -729,9 +694,9 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "pts": 1
   },
   {
-    "id": "pair-15",
+    "id": "pair-14",
     "round": "R5 Survey",
-    "title": "Survey Says · Question 16",
+    "title": "Survey Says · Question 15",
     "kind": "choice",
     "prompt": "Do you sleep with one foot out of the blanket?",
     "left": "Yes",
@@ -748,9 +713,9 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "pts": 1
   },
   {
-    "id": "pair-16",
+    "id": "pair-15",
     "round": "R5 Survey",
-    "title": "Survey Says · Question 17",
+    "title": "Survey Says · Question 16",
     "kind": "choice",
     "prompt": "Tomato is a…",
     "left": "Fruit",
@@ -767,9 +732,9 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "pts": 1
   },
   {
-    "id": "pair-17",
+    "id": "pair-16",
     "round": "R5 Survey",
-    "title": "Survey Says · Question 18",
+    "title": "Survey Says · Question 17",
     "kind": "choice",
     "prompt": "During a zombie apocalypse, you would…",
     "left": "Survive 💪",
