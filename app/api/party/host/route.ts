@@ -49,6 +49,8 @@ export async function POST(req: NextRequest) {
   const session = await auth();
   if (!session?.user?.email) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   const body = await req.json().catch(() => ({}));
+  // Old host tabs (opened before today's updates) had auto-next built in; ignore anything they send
+  if (body.v !== 3) return NextResponse.json({ error: 'Old host page: please refresh' }, { status: 409 });
 
   if (body.action === 'set') {
     const qid = body.questionId ?? null;
