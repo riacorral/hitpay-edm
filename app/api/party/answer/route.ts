@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/lib/auth';
-import { createAdminClient } from '@/lib/supabase';
 import { PARTY_PLAYERS, findQuestion } from '@/lib/party';
+import { getPlayer, getState, setPlayer, type PlayerFile } from '@/lib/party-store';
 
 /** A player submits (or changes) their answer to the open question. */
 export async function POST(req: NextRequest) {
@@ -17,19 +17,18 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Bad request' }, { status: 400 });
   }
 
-  const supabase = createAdminClient();
-  const { data: state } = await supabase.from('party_state').select('question_id, open').eq('id', 1).single();
-  if (!state?.open || state.question_id !== questionId) {
+  const state = await getState();
+  if (!state.open || state.questionId !== questionId) {
     return NextResponse.json({ error: 'Answers are closed for this one' }, { status: 409 });
   }
 
-  const q = findQuestion(questionId)!;
-  // Survey Says scores itself; text answers are marked by the host
-  const auto = q.kind === 'choice' ? (answer === q.answer ? 1 : 0) : undefined;
-  const row: Record<string, unknown> = { question_id: questionId, email, name, answer, updated_at: new Date().toISOString() };
-  if (auto !== undefined) row.points = auto;
-
-  const { error } = await supabase.from('party_answers').upsert(row, { onConflict: 'question_id,email' });
-  if (error) return NextResponse.json({ error: 'Could not save' }, { status: 500 });
+  const me: PlayerFile = (await getPlayer(email)) ?? { email, name, answers: {} };
+  me.name = name;
+  me.answers[questionId] = { a: answer, t: Date.now() };
+  try {
+    await setPlayer(me);
+  } catch {
+    return NextResponse.json({ error: 'Could not save, try again' }, { status: 500 });
+  }
   return NextResponse.json({ ok: true });
 }

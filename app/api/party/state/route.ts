@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { auth } from '@/lib/auth';
-import { createAdminClient } from '@/lib/supabase';
+import { getPlayer, getState } from '@/lib/party-store';
 
 export const dynamic = 'force-dynamic';
 
@@ -10,17 +10,11 @@ export async function GET() {
   const email = session?.user?.email;
   if (!email) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
-  const supabase = createAdminClient();
-  const { data: state } = await supabase.from('party_state').select('question_id, open').eq('id', 1).single();
-  let mine: { answer: string; name: string } | null = null;
-  if (state?.question_id) {
-    const { data } = await supabase
-      .from('party_answers')
-      .select('answer, name')
-      .eq('question_id', state.question_id)
-      .eq('email', email)
-      .maybeSingle();
-    mine = data ?? null;
-  }
-  return NextResponse.json({ questionId: state?.question_id ?? null, open: !!state?.open, mine });
+  const [state, me] = await Promise.all([getState(), getPlayer(email)]);
+  const a = state.questionId ? me?.answers?.[state.questionId]?.a : undefined;
+  return NextResponse.json({
+    questionId: state.questionId,
+    open: state.open,
+    mine: a ? { answer: a, name: me!.name } : null,
+  });
 }

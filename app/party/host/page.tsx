@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { PARTY_PLAYERS, PARTY_QUESTIONS, PARTY_ROUNDS, findQuestion } from '@/lib/party';
 
-type Answer = { id: number; question_id: string; name: string; answer: string; points: number; updated_at: string };
+type Answer = { id: string; question_id: string; name: string; answer: string; points: number; t: number };
 type HostData = { questionId: string | null; open: boolean; answers: Answer[] };
 
 export default function PartyHost() {
