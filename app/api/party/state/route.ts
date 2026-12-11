@@ -4,7 +4,7 @@ import { getPlayer, getState } from '@/lib/party-store';
 
 export const dynamic = 'force-dynamic';
 
-/** Current question + whether answers are open, plus this player's saved answer. */
+/** Current question, when it opened, server time (for countdowns), plus this player's saved answer. */
 export async function GET() {
   const session = await auth();
   const email = session?.user?.email;
@@ -15,6 +15,8 @@ export async function GET() {
   return NextResponse.json({
     questionId: state.questionId,
     open: state.open,
+    openedAt: state.openedAt ?? null,
+    serverNow: Date.now(),
     mine: a ? { answer: a, name: me!.name } : null,
   });
 }

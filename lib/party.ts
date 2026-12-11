@@ -1,15 +1,20 @@
 // HitPay Christmas Party 2026 — solo game questions (phones answer at /party)
+// Timings match the Game Show's auto-run: answer window, then `hold` seconds before the next question.
 export type PartyQuestion = {
   id: string;
   round: string;
   title: string;
-  kind: 'text' | 'choice';
+  kind: 'text' | 'choice' | 'buzz';
   prompt: string;
   answer: string;
+  window: number; // seconds answers stay open
+  hold: number | null; // seconds after close before auto-next (null = no auto-next)
+  pts: number; // points for a correct answer (tiles: max, by speed)
   emoji?: string;
   left?: string;
   right?: string;
   choices?: number[];
+  aliases?: string[];
 };
 
 export const PARTY_ROUNDS = ['R4 Tiles', 'R5 Survey', 'R6 Emoji', 'R7 Tune'] as const;
@@ -51,7 +56,14 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "title": "Puzzle Tiles · Photo 1",
     "kind": "text",
     "prompt": "Whose photo is it?",
-    "answer": "Raymond"
+    "answer": "Raymond",
+    "aliases": [
+      "raymond",
+      "ray"
+    ],
+    "window": 20,
+    "hold": 4,
+    "pts": 3
   },
   {
     "id": "tiles-1",
@@ -59,7 +71,15 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "title": "Puzzle Tiles · Photo 2",
     "kind": "text",
     "prompt": "Whose photo is it?",
-    "answer": "Kok Pin"
+    "answer": "Kok Pin",
+    "aliases": [
+      "kok pin",
+      "kokpin",
+      "kp"
+    ],
+    "window": 20,
+    "hold": 4,
+    "pts": 3
   },
   {
     "id": "tiles-2",
@@ -67,7 +87,13 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "title": "Puzzle Tiles · Photo 3",
     "kind": "text",
     "prompt": "Whose photo is it?",
-    "answer": "Paula"
+    "answer": "Paula",
+    "aliases": [
+      "paula"
+    ],
+    "window": 20,
+    "hold": 4,
+    "pts": 3
   },
   {
     "id": "tiles-3",
@@ -75,7 +101,13 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "title": "Puzzle Tiles · Photo 4",
     "kind": "text",
     "prompt": "Whose photo is it?",
-    "answer": "Joseph"
+    "answer": "Maulana",
+    "aliases": [
+      "maulana"
+    ],
+    "window": 20,
+    "hold": 4,
+    "pts": 3
   },
   {
     "id": "tiles-4",
@@ -83,7 +115,14 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "title": "Puzzle Tiles · Photo 5",
     "kind": "text",
     "prompt": "Whose photo is it?",
-    "answer": "Bell"
+    "answer": "Eve",
+    "aliases": [
+      "eve",
+      "evelyn"
+    ],
+    "window": 20,
+    "hold": 4,
+    "pts": 3
   },
   {
     "id": "tiles-5",
@@ -91,7 +130,14 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "title": "Puzzle Tiles · Photo 6",
     "kind": "text",
     "prompt": "Whose photo is it?",
-    "answer": "Mikaela"
+    "answer": "Joseph",
+    "aliases": [
+      "joseph",
+      "josep"
+    ],
+    "window": 20,
+    "hold": 4,
+    "pts": 3
   },
   {
     "id": "tiles-6",
@@ -99,7 +145,299 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "title": "Puzzle Tiles · Photo 7",
     "kind": "text",
     "prompt": "Whose photo is it?",
-    "answer": "Aditya"
+    "answer": "Thao Ha",
+    "aliases": [
+      "thao"
+    ],
+    "window": 20,
+    "hold": 4,
+    "pts": 3
+  },
+  {
+    "id": "tiles-7",
+    "round": "R4 Tiles",
+    "title": "Puzzle Tiles · Photo 8",
+    "kind": "text",
+    "prompt": "Whose photo is it?",
+    "answer": "Bell",
+    "aliases": [
+      "bell"
+    ],
+    "window": 20,
+    "hold": 4,
+    "pts": 3
+  },
+  {
+    "id": "tiles-8",
+    "round": "R4 Tiles",
+    "title": "Puzzle Tiles · Photo 9",
+    "kind": "text",
+    "prompt": "Whose photo is it?",
+    "answer": "Nitin",
+    "aliases": [
+      "nitin"
+    ],
+    "window": 20,
+    "hold": 4,
+    "pts": 3
+  },
+  {
+    "id": "tiles-9",
+    "round": "R4 Tiles",
+    "title": "Puzzle Tiles · Photo 10",
+    "kind": "text",
+    "prompt": "Whose photo is it?",
+    "answer": "Carlos",
+    "aliases": [
+      "carlos"
+    ],
+    "window": 20,
+    "hold": 4,
+    "pts": 3
+  },
+  {
+    "id": "tiles-10",
+    "round": "R4 Tiles",
+    "title": "Puzzle Tiles · Photo 11",
+    "kind": "text",
+    "prompt": "Whose photo is it?",
+    "answer": "Mikaela",
+    "aliases": [
+      "mikaela",
+      "mika"
+    ],
+    "window": 20,
+    "hold": 4,
+    "pts": 3
+  },
+  {
+    "id": "tiles-11",
+    "round": "R4 Tiles",
+    "title": "Puzzle Tiles · Photo 12",
+    "kind": "text",
+    "prompt": "Whose photo is it?",
+    "answer": "Steph",
+    "aliases": [
+      "steph",
+      "shi tong",
+      "shitong"
+    ],
+    "window": 20,
+    "hold": 4,
+    "pts": 3
+  },
+  {
+    "id": "tiles-12",
+    "round": "R4 Tiles",
+    "title": "Puzzle Tiles · Photo 13",
+    "kind": "text",
+    "prompt": "Whose photo is it?",
+    "answer": "Paul",
+    "aliases": [
+      "paul",
+      "preetpall"
+    ],
+    "window": 20,
+    "hold": 4,
+    "pts": 3
+  },
+  {
+    "id": "tiles-13",
+    "round": "R4 Tiles",
+    "title": "Puzzle Tiles · Photo 14",
+    "kind": "text",
+    "prompt": "Whose photo is it?",
+    "answer": "Lana",
+    "aliases": [
+      "lana"
+    ],
+    "window": 20,
+    "hold": 4,
+    "pts": 3
+  },
+  {
+    "id": "tiles-14",
+    "round": "R4 Tiles",
+    "title": "Puzzle Tiles · Photo 15",
+    "kind": "text",
+    "prompt": "Whose photo is it?",
+    "answer": "Son",
+    "aliases": [
+      "son"
+    ],
+    "window": 20,
+    "hold": 4,
+    "pts": 3
+  },
+  {
+    "id": "tiles-15",
+    "round": "R4 Tiles",
+    "title": "Puzzle Tiles · Photo 16",
+    "kind": "text",
+    "prompt": "Whose photo is it?",
+    "answer": "Rose",
+    "aliases": [
+      "rose"
+    ],
+    "window": 20,
+    "hold": 4,
+    "pts": 3
+  },
+  {
+    "id": "tiles-16",
+    "round": "R4 Tiles",
+    "title": "Puzzle Tiles · Photo 17",
+    "kind": "text",
+    "prompt": "Whose photo is it?",
+    "answer": "Bidya",
+    "aliases": [
+      "bidya"
+    ],
+    "window": 20,
+    "hold": 4,
+    "pts": 3
+  },
+  {
+    "id": "tiles-17",
+    "round": "R4 Tiles",
+    "title": "Puzzle Tiles · Photo 18",
+    "kind": "text",
+    "prompt": "Whose photo is it?",
+    "answer": "Taras",
+    "aliases": [
+      "taras"
+    ],
+    "window": 20,
+    "hold": 4,
+    "pts": 3
+  },
+  {
+    "id": "tiles-18",
+    "round": "R4 Tiles",
+    "title": "Puzzle Tiles · Photo 19",
+    "kind": "text",
+    "prompt": "Whose photo is it?",
+    "answer": "Michelle",
+    "aliases": [
+      "michelle"
+    ],
+    "window": 20,
+    "hold": 4,
+    "pts": 3
+  },
+  {
+    "id": "tiles-19",
+    "round": "R4 Tiles",
+    "title": "Puzzle Tiles · Photo 20",
+    "kind": "text",
+    "prompt": "Whose photo is it?",
+    "answer": "Quy T",
+    "aliases": [
+      "quy"
+    ],
+    "window": 20,
+    "hold": 4,
+    "pts": 3
+  },
+  {
+    "id": "tiles-20",
+    "round": "R4 Tiles",
+    "title": "Puzzle Tiles · Photo 21",
+    "kind": "text",
+    "prompt": "Whose photo is it?",
+    "answer": "Thaisa",
+    "aliases": [
+      "thaisa"
+    ],
+    "window": 20,
+    "hold": 4,
+    "pts": 3
+  },
+  {
+    "id": "tiles-21",
+    "round": "R4 Tiles",
+    "title": "Puzzle Tiles · Photo 22",
+    "kind": "text",
+    "prompt": "Whose photo is it?",
+    "answer": "Agfa",
+    "aliases": [
+      "agfa"
+    ],
+    "window": 20,
+    "hold": 4,
+    "pts": 3
+  },
+  {
+    "id": "tiles-22",
+    "round": "R4 Tiles",
+    "title": "Puzzle Tiles · Photo 23",
+    "kind": "text",
+    "prompt": "Whose photo is it?",
+    "answer": "Rizqi",
+    "aliases": [
+      "rizqi"
+    ],
+    "window": 20,
+    "hold": 4,
+    "pts": 3
+  },
+  {
+    "id": "tiles-23",
+    "round": "R4 Tiles",
+    "title": "Puzzle Tiles · Photo 24",
+    "kind": "text",
+    "prompt": "Whose photo is it?",
+    "answer": "Ryan",
+    "aliases": [
+      "ryan"
+    ],
+    "window": 20,
+    "hold": 4,
+    "pts": 3
+  },
+  {
+    "id": "tiles-24",
+    "round": "R4 Tiles",
+    "title": "Puzzle Tiles · Photo 25",
+    "kind": "text",
+    "prompt": "Whose photo is it?",
+    "answer": "Almas",
+    "aliases": [
+      "almas"
+    ],
+    "window": 20,
+    "hold": 4,
+    "pts": 3
+  },
+  {
+    "id": "tiles-25",
+    "round": "R4 Tiles",
+    "title": "Puzzle Tiles · Photo 26",
+    "kind": "text",
+    "prompt": "Whose photo is it?",
+    "answer": "Ban Korh",
+    "aliases": [
+      "ban korh",
+      "bankorh",
+      "bk"
+    ],
+    "window": 20,
+    "hold": 4,
+    "pts": 3
+  },
+  {
+    "id": "tiles-26",
+    "round": "R4 Tiles",
+    "title": "Puzzle Tiles · Photo 27",
+    "kind": "text",
+    "prompt": "Whose photo is it?",
+    "answer": "Aditya",
+    "aliases": [
+      "aditya"
+    ],
+    "window": 20,
+    "hold": 4,
+    "pts": 3
   },
   {
     "id": "pair-0",
@@ -115,7 +453,10 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
       13,
       25
     ],
-    "answer": "A"
+    "answer": "A",
+    "window": 10,
+    "hold": 8,
+    "pts": 1
   },
   {
     "id": "pair-1",
@@ -131,7 +472,10 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
       98,
       28
     ],
-    "answer": "B"
+    "answer": "B",
+    "window": 10,
+    "hold": 8,
+    "pts": 1
   },
   {
     "id": "pair-2",
@@ -147,7 +491,10 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
       90,
       20
     ],
-    "answer": "C"
+    "answer": "C",
+    "window": 10,
+    "hold": 8,
+    "pts": 1
   },
   {
     "id": "pair-3",
@@ -163,7 +510,10 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
       98,
       13
     ],
-    "answer": "B"
+    "answer": "B",
+    "window": 10,
+    "hold": 4,
+    "pts": 1
   },
   {
     "id": "pair-4",
@@ -179,7 +529,10 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
       2,
       10
     ],
-    "answer": "A"
+    "answer": "A",
+    "window": 10,
+    "hold": 8,
+    "pts": 1
   },
   {
     "id": "pair-5",
@@ -195,7 +548,10 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
       9,
       83
     ],
-    "answer": "D"
+    "answer": "D",
+    "window": 10,
+    "hold": 8,
+    "pts": 1
   },
   {
     "id": "pair-6",
@@ -211,7 +567,10 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
       16,
       28
     ],
-    "answer": "A"
+    "answer": "A",
+    "window": 10,
+    "hold": 8,
+    "pts": 1
   },
   {
     "id": "pair-7",
@@ -227,7 +586,10 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
       95,
       46
     ],
-    "answer": "D"
+    "answer": "D",
+    "window": 10,
+    "hold": 4,
+    "pts": 1
   },
   {
     "id": "pair-8",
@@ -243,7 +605,10 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
       58,
       42
     ],
-    "answer": "C"
+    "answer": "C",
+    "window": 10,
+    "hold": 4,
+    "pts": 1
   },
   {
     "id": "pair-9",
@@ -259,7 +624,10 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
       16,
       88
     ],
-    "answer": "B"
+    "answer": "B",
+    "window": 10,
+    "hold": 4,
+    "pts": 1
   },
   {
     "id": "pair-10",
@@ -275,7 +643,10 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
       35,
       95
     ],
-    "answer": "A"
+    "answer": "A",
+    "window": 10,
+    "hold": 4,
+    "pts": 1
   },
   {
     "id": "pair-11",
@@ -291,7 +662,10 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
       61,
       39
     ],
-    "answer": "D"
+    "answer": "D",
+    "window": 10,
+    "hold": 4,
+    "pts": 1
   },
   {
     "id": "pair-12",
@@ -307,7 +681,10 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
       30,
       98
     ],
-    "answer": "B"
+    "answer": "B",
+    "window": 10,
+    "hold": 4,
+    "pts": 1
   },
   {
     "id": "pair-13",
@@ -323,7 +700,10 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
       50,
       95
     ],
-    "answer": "C"
+    "answer": "C",
+    "window": 10,
+    "hold": 4,
+    "pts": 1
   },
   {
     "id": "pair-14",
@@ -339,7 +719,10 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
       98,
       17
     ],
-    "answer": "B"
+    "answer": "B",
+    "window": 10,
+    "hold": 8,
+    "pts": 1
   },
   {
     "id": "pair-15",
@@ -355,7 +738,10 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
       58,
       5
     ],
-    "answer": "C"
+    "answer": "C",
+    "window": 10,
+    "hold": 4,
+    "pts": 1
   },
   {
     "id": "pair-16",
@@ -371,7 +757,10 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
       84,
       58
     ],
-    "answer": "A"
+    "answer": "A",
+    "window": 10,
+    "hold": 4,
+    "pts": 1
   },
   {
     "id": "pair-17",
@@ -387,7 +776,10 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
       35,
       65
     ],
-    "answer": "D"
+    "answer": "D",
+    "window": 10,
+    "hold": 4,
+    "pts": 1
   },
   {
     "id": "emoji-0",
@@ -396,7 +788,10 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "kind": "text",
     "prompt": "Which movie is it?",
     "emoji": "🕷️🧑🕸️",
-    "answer": "Spider-Man"
+    "answer": "Spider-Man",
+    "window": 10,
+    "hold": 4,
+    "pts": 1
   },
   {
     "id": "emoji-1",
@@ -405,7 +800,10 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "kind": "text",
     "prompt": "Which movie is it?",
     "emoji": "❄️👸⛄",
-    "answer": "Frozen"
+    "answer": "Frozen",
+    "window": 10,
+    "hold": 4,
+    "pts": 1
   },
   {
     "id": "emoji-2",
@@ -414,7 +812,10 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "kind": "text",
     "prompt": "Which movie is it?",
     "emoji": "🚢🧊💔",
-    "answer": "Titanic"
+    "answer": "Titanic",
+    "window": 10,
+    "hold": 4,
+    "pts": 1
   },
   {
     "id": "emoji-3",
@@ -423,7 +824,10 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "kind": "text",
     "prompt": "Which movie is it?",
     "emoji": "🤠🚀🧸",
-    "answer": "Toy Story"
+    "answer": "Toy Story",
+    "window": 10,
+    "hold": 4,
+    "pts": 1
   },
   {
     "id": "emoji-4",
@@ -432,7 +836,10 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "kind": "text",
     "prompt": "Which movie is it?",
     "emoji": "🏠👦😱",
-    "answer": "Home Alone"
+    "answer": "Home Alone",
+    "window": 10,
+    "hold": 4,
+    "pts": 1
   },
   {
     "id": "emoji-5",
@@ -441,7 +848,10 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "kind": "text",
     "prompt": "Which movie is it?",
     "emoji": "🦁👑🌅",
-    "answer": "The Lion King"
+    "answer": "The Lion King",
+    "window": 10,
+    "hold": 4,
+    "pts": 2
   },
   {
     "id": "emoji-6",
@@ -450,7 +860,10 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "kind": "text",
     "prompt": "Which movie is it?",
     "emoji": "🐠🔍🌊",
-    "answer": "Finding Nemo"
+    "answer": "Finding Nemo",
+    "window": 10,
+    "hold": 4,
+    "pts": 2
   },
   {
     "id": "emoji-7",
@@ -459,7 +872,10 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "kind": "text",
     "prompt": "Which movie is it?",
     "emoji": "🦖🏝️🚙",
-    "answer": "Jurassic Park"
+    "answer": "Jurassic Park",
+    "window": 10,
+    "hold": 4,
+    "pts": 2
   },
   {
     "id": "emoji-8",
@@ -468,7 +884,10 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "kind": "text",
     "prompt": "Which movie is it?",
     "emoji": "💚😾🎄",
-    "answer": "The Grinch"
+    "answer": "The Grinch",
+    "window": 10,
+    "hold": 4,
+    "pts": 2
   },
   {
     "id": "emoji-9",
@@ -477,7 +896,10 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "kind": "text",
     "prompt": "Which movie is it?",
     "emoji": "🧝🗽🎄",
-    "answer": "Elf"
+    "answer": "Elf",
+    "window": 10,
+    "hold": 4,
+    "pts": 2
   },
   {
     "id": "emoji-10",
@@ -486,7 +908,10 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "kind": "text",
     "prompt": "Which movie is it?",
     "emoji": "🎅🚂🔔",
-    "answer": "The Polar Express"
+    "answer": "The Polar Express",
+    "window": 10,
+    "hold": 4,
+    "pts": 3
   },
   {
     "id": "emoji-11",
@@ -495,7 +920,10 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "kind": "text",
     "prompt": "Which movie is it?",
     "emoji": "🐀👨‍🍳🇫🇷",
-    "answer": "Ratatouille"
+    "answer": "Ratatouille",
+    "window": 10,
+    "hold": 4,
+    "pts": 3
   },
   {
     "id": "emoji-12",
@@ -504,7 +932,10 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "kind": "text",
     "prompt": "Which movie is it?",
     "emoji": "🎃💀🎄",
-    "answer": "The Nightmare Before Christmas"
+    "answer": "The Nightmare Before Christmas",
+    "window": 10,
+    "hold": 4,
+    "pts": 3
   },
   {
     "id": "emoji-13",
@@ -513,7 +944,10 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "kind": "text",
     "prompt": "Which movie is it?",
     "emoji": "🧙💍🌋",
-    "answer": "The Lord of the Rings"
+    "answer": "The Lord of the Rings",
+    "window": 10,
+    "hold": 4,
+    "pts": 3
   },
   {
     "id": "emoji-14",
@@ -522,7 +956,10 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "kind": "text",
     "prompt": "Which movie is it?",
     "emoji": "🍫🏭🎫",
-    "answer": "Charlie and the Chocolate Factory"
+    "answer": "Charlie and the Chocolate Factory",
+    "window": 10,
+    "hold": 4,
+    "pts": 3
   },
   {
     "id": "bonus-0",
@@ -531,88 +968,147 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "kind": "text",
     "prompt": "Which movie is it?",
     "emoji": "🦸‍♂️🦸‍♀️🦸 🛡️🔨🕷️ 🤝😱 👨‍⚕️💚😈 📅💥🌍🔥",
-    "answer": "Avengers: Doomsday"
+    "answer": "Avengers: Doomsday",
+    "window": 10,
+    "hold": 4,
+    "pts": 1
   },
   {
     "id": "tune-0",
     "round": "R7 Tune",
     "title": "Name That Tune · Song 1",
-    "kind": "text",
-    "prompt": "Song title and artist",
-    "answer": "All I Want for Christmas Is You – Mariah Carey"
+    "kind": "buzz",
+    "prompt": "Know it? Tap to sing!",
+    "answer": "All I Want for Christmas Is You – Mariah Carey",
+    "window": 60,
+    "hold": null,
+    "pts": 0
   },
   {
     "id": "tune-1",
     "round": "R7 Tune",
     "title": "Name That Tune · Song 2",
-    "kind": "text",
-    "prompt": "Song title and artist",
-    "answer": "Last Christmas – Wham!"
+    "kind": "buzz",
+    "prompt": "Know it? Tap to sing!",
+    "answer": "Last Christmas – Wham!",
+    "window": 60,
+    "hold": null,
+    "pts": 0
   },
   {
     "id": "tune-2",
     "round": "R7 Tune",
     "title": "Name That Tune · Song 3",
-    "kind": "text",
-    "prompt": "Song title and artist",
-    "answer": "Jingle Bell Rock – Bobby Helms"
+    "kind": "buzz",
+    "prompt": "Know it? Tap to sing!",
+    "answer": "Jingle Bell Rock – Bobby Helms",
+    "window": 60,
+    "hold": null,
+    "pts": 0
   },
   {
     "id": "tune-3",
     "round": "R7 Tune",
     "title": "Name That Tune · Song 4",
-    "kind": "text",
-    "prompt": "Song title and artist",
-    "answer": "Rockin’ Around the Christmas Tree – Miley Cyrus (original: Brenda Lee)"
+    "kind": "buzz",
+    "prompt": "Know it? Tap to sing!",
+    "answer": "Rockin’ Around the Christmas Tree – Miley Cyrus (original: Brenda Lee)",
+    "window": 60,
+    "hold": null,
+    "pts": 0
   },
   {
     "id": "tune-4",
     "round": "R7 Tune",
     "title": "Name That Tune · Song 5",
-    "kind": "text",
-    "prompt": "Song title and artist",
-    "answer": "Santa Tell Me – Ariana Grande"
+    "kind": "buzz",
+    "prompt": "Know it? Tap to sing!",
+    "answer": "Santa Tell Me – Ariana Grande",
+    "window": 60,
+    "hold": null,
+    "pts": 0
   },
   {
     "id": "tune-5",
     "round": "R7 Tune",
     "title": "Name That Tune · Song 6",
-    "kind": "text",
-    "prompt": "Song title and artist",
-    "answer": "Have Yourself a Merry Little Christmas – The Jackson 5"
+    "kind": "buzz",
+    "prompt": "Know it? Tap to sing!",
+    "answer": "Have Yourself a Merry Little Christmas – The Jackson 5",
+    "window": 60,
+    "hold": null,
+    "pts": 0
   },
   {
     "id": "tune-6",
     "round": "R7 Tune",
     "title": "Name That Tune · Song 7",
-    "kind": "text",
-    "prompt": "Song title and artist",
-    "answer": "It’s Beginning to Look a Lot Like Christmas – Michael Bublé"
+    "kind": "buzz",
+    "prompt": "Know it? Tap to sing!",
+    "answer": "It’s Beginning to Look a Lot Like Christmas – Michael Bublé",
+    "window": 60,
+    "hold": null,
+    "pts": 0
   },
   {
     "id": "tune-7",
     "round": "R7 Tune",
     "title": "Name That Tune · Song 8",
-    "kind": "text",
-    "prompt": "Song title and artist",
-    "answer": "Underneath the Tree – Kelly Clarkson"
+    "kind": "buzz",
+    "prompt": "Know it? Tap to sing!",
+    "answer": "Underneath the Tree – Kelly Clarkson",
+    "window": 60,
+    "hold": null,
+    "pts": 0
   },
   {
     "id": "tune-8",
     "round": "R7 Tune",
     "title": "Name That Tune · Song 9",
-    "kind": "text",
-    "prompt": "Song title and artist",
-    "answer": "Mistletoe – Justin Bieber"
+    "kind": "buzz",
+    "prompt": "Know it? Tap to sing!",
+    "answer": "Mistletoe – Justin Bieber",
+    "window": 60,
+    "hold": null,
+    "pts": 0
   },
   {
     "id": "tune-9",
     "round": "R7 Tune",
     "title": "Name That Tune · Song 10",
-    "kind": "text",
-    "prompt": "Song title and artist",
-    "answer": "Christmas Tree Farm – Taylor Swift"
+    "kind": "buzz",
+    "prompt": "Know it? Tap to sing!",
+    "answer": "Christmas Tree Farm – Taylor Swift",
+    "window": 60,
+    "hold": null,
+    "pts": 0
   }
 ];
 
 export const findQuestion = (id: string | null | undefined) => PARTY_QUESTIONS.find((q) => q.id === id) ?? null;
+
+const norm = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g, '');
+
+/** Auto-check a typed answer. Tiles: any alias of the person. Emoji: the movie title (minor slips ok). */
+export function isCorrect(q: PartyQuestion, answer: string): boolean {
+  const a = norm(answer);
+  if (!a) return false;
+  if (q.kind === 'choice') return answer === q.answer;
+  if (q.round === 'R4 Tiles') return (q.aliases ?? [q.answer]).some((x) => a.includes(norm(x)) && norm(x).length >= 2);
+  if (q.round === 'R6 Emoji') {
+    const t = norm(q.answer.replace(/^the\s+/i, ''));
+    const main = norm(q.answer.split(':')[0].replace(/^the\s+/i, ''));
+    return a.includes(t) || a.includes(main) || (t.includes(a) && a.length >= Math.max(4, t.length * 0.6));
+  }
+  return false;
+}
+
+/** Points a correct answer earns. Tiles pay by how many tiles were open when it was sent (one flips every 2s). */
+export function pointsFor(q: PartyQuestion, answer: string, sentAt: number, openedAt: number | undefined): number {
+  if (!isCorrect(q, answer)) return 0;
+  if (q.round === 'R4 Tiles') {
+    const open = Math.max(0, Math.floor((sentAt - (openedAt ?? sentAt)) / 2000));
+    return open <= 3 ? 3 : open <= 6 ? 2 : 1;
+  }
+  return q.pts;
+}

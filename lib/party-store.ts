@@ -7,7 +7,12 @@ import { createAdminClient } from '@/lib/supabase';
 
 const BUCKET = 'party-game';
 
-export type PartyState = { questionId: string | null; open: boolean };
+export type PartyState = {
+  questionId: string | null;
+  open: boolean;
+  openedAt?: number; // ms, when the current question opened
+  opened?: Record<string, number>; // first open time per question (tiles scoring)
+};
 export type PlayerFile = { email: string; name: string; answers: Record<string, { a: string; t: number }> };
 
 let bucketReady = false;
@@ -45,7 +50,7 @@ async function writeJson(path: string, value: unknown) {
 const playerPath = (email: string) =>
   `players/${createHash('sha256').update(email.toLowerCase()).digest('hex').slice(0, 24)}.json`;
 
-export const getState = () => readJson<PartyState>('state.json', { questionId: null, open: false });
+export const getState = () => readJson<PartyState>('state.json', { questionId: null, open: false, opened: {} });
 export const setState = (s: PartyState) => writeJson('state.json', s);
 export const getPoints = () => readJson<Record<string, number>>('points.json', {});
 export const setPoints = (p: Record<string, number>) => writeJson('points.json', p);
@@ -66,5 +71,5 @@ export async function resetAll() {
   const paths = (data ?? []).map((f) => `players/${f.name}`);
   if (paths.length) await s.remove(paths);
   await setPoints({});
-  await setState({ questionId: null, open: false });
+  await setState({ questionId: null, open: false, opened: {} });
 }
