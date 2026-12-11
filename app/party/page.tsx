@@ -3,7 +3,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { PARTY_PLAYERS, findQuestion } from '@/lib/party';
 
-type State = { questionId: string | null; open: boolean; mine: { answer: string; name: string } | null };
+type State = {
+  questionId: string | null;
+  open: boolean;
+  openedAt: number | null;
+  serverNow: number;
+  mine: { answer: string; name: string } | null;
+};
 
 const NAME_KEY = 'hp-party-name';
 
@@ -14,6 +20,8 @@ export default function PartyPlayer() {
   const [draft, setDraft] = useState('');
   const [sending, setSending] = useState(false);
   const [error, setError] = useState('');
+  const [now, setNow] = useState(Date.now());
+  const skew = useRef(0); // serverNow - local now
   const lastQ = useRef<string | null>(null);
 
   useEffect(() => {
@@ -27,6 +35,7 @@ export default function PartyPlayer() {
       const res = await fetch('/api/party/state', { cache: 'no-store' });
       if (!res.ok) return;
       const s = (await res.json()) as State;
+      skew.current = s.serverNow - Date.now();
       if (s.questionId !== lastQ.current) {
         lastQ.current = s.questionId;
         setDraft('');
@@ -38,8 +47,12 @@ export default function PartyPlayer() {
 
   useEffect(() => {
     load();
-    const t = setInterval(load, 2000);
-    return () => clearInterval(t);
+    const t = setInterval(load, 1500);
+    const c = setInterval(() => setNow(Date.now()), 250);
+    return () => {
+      clearInterval(t);
+      clearInterval(c);
+    };
   }, [load]);
 
   const pick = (n: string) => {
@@ -74,6 +87,8 @@ export default function PartyPlayer() {
 
   const q = findQuestion(state?.questionId);
   const mine = state?.mine?.answer;
+  const left = q && state?.openedAt ? Math.max(0, Math.ceil((state.openedAt + q.window * 1000 - (now + skew.current)) / 1000)) : 0;
+  const isOpen = !!(q && state?.open && left > 0);
 
   return (
     <main className="min-h-screen bg-[#2465DE] text-white">
@@ -115,7 +130,14 @@ export default function PartyPlayer() {
               </p>
             ) : (
               <>
-                <p className="mb-1 text-xs font-extrabold uppercase tracking-[0.15em] text-[#2465DE]">{q.title}</p>
+                <div className="mb-1 flex items-center justify-between gap-3">
+                  <p className="text-xs font-extrabold uppercase tracking-[0.15em] text-[#2465DE]">{q.title}</p>
+                  <span
+                    className={`min-w-[64px] rounded-full px-3 py-1 text-center text-lg font-extrabold tabular-nums ${isOpen ? (left <= 3 ? 'bg-red-600 text-white' : 'bg-[#FFE76A]') : 'bg-gray-200'}`}
+                  >
+                    {isOpen ? `${left}s` : 'Time!'}
+                  </span>
+                </div>
                 <h1 className="mb-4 text-3xl font-extrabold leading-tight">{q.prompt}</h1>
                 {q.emoji && <p className="mb-4 text-4xl leading-snug">{q.emoji}</p>}
 
@@ -131,7 +153,7 @@ export default function PartyPlayer() {
                         return (
                           <button
                             key={L}
-                            disabled={!state.open || sending}
+                            disabled={!isOpen || sending}
                             onClick={() => send(L)}
                             className={`grid grid-cols-[32px_1fr] items-center gap-x-3 gap-y-1.5 rounded-2xl border-[3px] px-4 py-3 text-left disabled:opacity-60 ${mine === L ? 'border-[#2465DE] bg-[#FFE76A]' : 'border-gray-200 bg-white'}`}
                           >
@@ -148,7 +170,16 @@ export default function PartyPlayer() {
                       })}
                     </div>
                   </>
-                ) : state.open ? (
+                ) : q.kind === 'buzz' ? (
+                  <button
+                    disabled={!isOpen || sending || !!mine}
+                    onClick={() => send('🎤')}
+                    className={`mt-2 flex min-h-[180px] w-full flex-col items-center justify-center rounded-3xl text-3xl font-extrabold text-white disabled:opacity-70 ${mine ? 'bg-[#0E2859]' : 'bg-[#E8619A]'}`}
+                  >
+                    <span className="text-6xl">🎤</span>
+                    {mine ? 'You’re in the queue!' : 'SING!'}
+                  </button>
+                ) : isOpen ? (
                   <form
                     onSubmit={(e) => {
                       e.preventDefault();
@@ -159,6 +190,7 @@ export default function PartyPlayer() {
                       value={draft}
                       onChange={(e) => setDraft(e.target.value)}
                       maxLength={80}
+                      autoFocus
                       placeholder="Type your answer"
                       className="mb-2.5 min-h-[54px] w-full rounded-2xl border-2 border-gray-200 px-4 text-lg"
                     />
@@ -172,13 +204,14 @@ export default function PartyPlayer() {
                 ) : null}
 
                 {error && <p className="mt-4 rounded-xl bg-red-100 px-4 py-3 text-[15px] text-red-800">{error}</p>}
-                {mine ? (
-                  <p className="mt-4 rounded-xl bg-[#BFF3DC] px-4 py-3 text-[15px]">
-                    {state.open ? 'Got it! ' : 'Answers closed. '}Your answer: <b>{mine}</b>
-                  </p>
-                ) : !state.open ? (
-                  <p className="mt-4 rounded-xl bg-[#BFF3DC] px-4 py-3 text-[15px]">Answers are closed for this one.</p>
-                ) : null}
+                {q.kind !== 'buzz' &&
+                  (mine ? (
+                    <p className="mt-4 rounded-xl bg-[#BFF3DC] px-4 py-3 text-[15px]">
+                      {isOpen ? 'Got it! ' : 'Locked in. '}Your answer: <b>{mine}</b>
+                    </p>
+                  ) : !isOpen ? (
+                    <p className="mt-4 rounded-xl bg-[#BFF3DC] px-4 py-3 text-[15px]">Time’s up for this one!</p>
+                  ) : null)}
               </>
             )}
           </>

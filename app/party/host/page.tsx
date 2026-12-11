@@ -1,26 +1,38 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { PARTY_PLAYERS, PARTY_QUESTIONS, PARTY_ROUNDS, findQuestion } from '@/lib/party';
 
-type Answer = { id: string; question_id: string; name: string; answer: string; points: number; t: number };
-type HostData = { questionId: string | null; open: boolean; answers: Answer[] };
+type Answer = { id: string; question_id: string; name: string; answer: string; points: number; auto: number; t: number; openedAt: number | null };
+type HostData = { questionId: string | null; open: boolean; openedAt: number | null; serverNow: number; answers: Answer[] };
 
 export default function PartyHost() {
   const [data, setData] = useState<HostData | null>(null);
   const [busy, setBusy] = useState(false);
+  const [autoOn, setAutoOn] = useState(true);
+  const [now, setNow] = useState(Date.now());
+  const skew = useRef(0);
+  const advancedFor = useRef<string | null>(null);
 
   const load = useCallback(async () => {
     try {
       const res = await fetch('/api/party/host', { cache: 'no-store' });
-      if (res.ok) setData(await res.json());
+      if (res.ok) {
+        const j = (await res.json()) as HostData;
+        skew.current = j.serverNow - Date.now();
+        setData(j);
+      }
     } catch {}
   }, []);
 
   useEffect(() => {
     load();
-    const t = setInterval(load, 2000);
-    return () => clearInterval(t);
+    const t = setInterval(load, 1500);
+    const c = setInterval(() => setNow(Date.now()), 250);
+    return () => {
+      clearInterval(t);
+      clearInterval(c);
+    };
   }, [load]);
 
   const act = async (body: Record<string, unknown>) => {
@@ -36,6 +48,19 @@ export default function PartyHost() {
   const q = findQuestion(data?.questionId);
   const idx = q ? PARTY_QUESTIONS.findIndex((x) => x.id === q.id) : -1;
   const current = (data?.answers ?? []).filter((a) => a.question_id === data?.questionId);
+  const elapsed = data?.openedAt ? (now + skew.current - data.openedAt) / 1000 : 0;
+  const left = q && data?.open && data.openedAt ? Math.max(0, Math.ceil(q.window - elapsed)) : 0;
+
+  // Auto-next: same schedule as the Game Show (answer window + hold), within the round only
+  useEffect(() => {
+    if (!autoOn || !q || q.hold == null || !data?.open || !data.openedAt || busy) return;
+    if (elapsed < q.window + q.hold || advancedFor.current === `${q.id}@${data.openedAt}`) return;
+    advancedFor.current = `${q.id}@${data.openedAt}`;
+    const nx = PARTY_QUESTIONS[idx + 1];
+    if (nx && nx.round === q.round) act({ action: 'set', questionId: nx.id, open: true });
+    else act({ action: 'set', questionId: null, open: false });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [now]);
 
   // Solo totals per player per round, for copying into the Game Show solo scores
   const totals = useMemo(() => {
@@ -81,13 +106,19 @@ export default function PartyHost() {
         <button disabled={busy} onClick={() => go(idx + 1)} className="min-h-[44px] rounded-xl bg-[#2465DE] px-4 font-semibold text-white">
           Next →
         </button>
+        <button
+          onClick={() => setAutoOn((v) => !v)}
+          className={`min-h-[44px] rounded-xl px-4 font-semibold ${autoOn ? 'bg-[#BFF3DC]' : 'bg-gray-200'}`}
+        >
+          {autoOn ? '⏩ Auto-next on' : '⏸ Auto-next off'}
+        </button>
         {q && (
           <button
             disabled={busy}
             onClick={() => act({ action: 'set', questionId: q.id, open: !data?.open })}
             className={`min-h-[44px] rounded-xl px-4 font-semibold ${data?.open ? 'bg-[#FFE76A]' : 'bg-gray-200'}`}
           >
-            {data?.open ? '🔓 Open · tap to lock' : '🔒 Locked · tap to reopen'}
+            {data?.open ? (left > 0 ? `🔓 ${left}s left · tap to lock` : '⏱ Time’s up · tap to lock') : '🔒 Locked · tap to reopen (restarts timer)'}
           </button>
         )}
       </div>
@@ -99,7 +130,9 @@ export default function PartyHost() {
             {q.prompt} {q.emoji}
           </p>
           {q.answer && <p className="mb-4 text-sm text-gray-600">Answer: <b>{q.answer}</b></p>}
-          <p className="mb-2 font-bold">📱 {current.length} answer{current.length === 1 ? '' : 's'}</p>
+          <p className="mb-2 font-bold">
+            {q.kind === 'buzz' ? `🎤 Sing queue (${current.length})` : `📱 ${current.length} answer${current.length === 1 ? '' : 's'}`}
+          </p>
           {current.length === 0 ? (
             <p className="text-sm text-gray-500">No answers yet.</p>
           ) : (
@@ -109,8 +142,14 @@ export default function PartyHost() {
                   key={a.id}
                   className={`grid grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)_auto] items-center gap-3 rounded-xl border px-3 py-2 ${a.points > 0 ? 'border-green-300 bg-green-50' : 'border-gray-200'}`}
                 >
-                  <b>{a.name}</b>
-                  <span className="break-words">{a.answer}</span>
+                  <b>
+                    {q.kind === 'buzz' ? `${current.indexOf(a) + 1}. ` : ''}
+                    {a.name}
+                  </b>
+                  <span className="break-words">
+                    {q.kind === 'buzz' ? `tapped at ${a.openedAt ? ((a.t - a.openedAt) / 1000).toFixed(1) : '?'}s` : a.answer}
+                    {a.auto > 0 && <span className="ml-2 text-xs font-bold text-green-700">auto ✓ {a.auto}</span>}
+                  </span>
                   <span className="flex items-center gap-1">
                     {[0, 1, 2, 3].map((p) => (
                       <button
@@ -126,7 +165,15 @@ export default function PartyHost() {
               ))}
             </div>
           )}
-          {q.kind === 'choice' && <p className="mt-3 text-xs text-gray-500">Survey Says scores itself: right letter = 1 pt.</p>}
+          <p className="mt-3 text-xs text-gray-500">
+            {q.kind === 'choice'
+              ? 'Survey Says scores itself: right letter = 1 pt.'
+              : q.kind === 'buzz'
+                ? 'First to tap gets the screen. Ask title (1), singer (1), sing it (+1), then set their points.'
+                : q.round === 'R4 Tiles'
+                  ? 'Right names score themselves: 3 pts with 0–3 tiles open, 2 with 4–6, 1 with 7–9. Tap a number to override.'
+                  : 'Right titles score themselves (easy 1, difficult 2, hard 3, bonus 1). Tap a number to override.'}
+          </p>
         </section>
       )}
 
