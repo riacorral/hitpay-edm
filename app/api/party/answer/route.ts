@@ -22,7 +22,7 @@ export async function POST(req: NextRequest) {
   const state = await getState();
   const openedAt = state.openedAt ?? 0;
   if (!state.open || state.questionId !== questionId || now < openedAt - 500 || now > openedAt + q.window * 1000 + 2500) {
-    return NextResponse.json({ error: 'Time’s up for this one!' }, { status: 409 });
+    return NextResponse.json({ error: 'Answers are closed for this one.' }, { status: 409 });
   }
   // Sing buzzer: first tap counts, later taps don't move you down the queue
   if (q.kind === 'buzz' && (await getMyAnswers(questionId, email)).length) return NextResponse.json({ ok: true });

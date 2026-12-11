@@ -149,11 +149,6 @@ export default function PartyPlayer() {
               <>
                 <div className="mb-1 flex items-center justify-between gap-3">
                   <p className="text-xs font-extrabold uppercase tracking-[0.15em] text-[#2465DE]">{q.title}</p>
-                  <span
-                    className={`min-w-[84px] rounded-full px-4 py-2 text-center text-3xl font-extrabold tabular-nums ${isOpen ? (left <= 3 ? 'bg-red-600 text-white' : 'bg-[#FFE76A]') : 'bg-gray-200'}`}
-                  >
-                    {isOpen ? `${left}s` : 'Time!'}
-                  </span>
                 </div>
                 <h1 className="mb-4 text-3xl font-extrabold leading-tight">{q.kind === 'choice' ? q.prompt : q.kind === 'buzz' ? 'Know this song?' : q.prompt}</h1>
 
@@ -226,7 +221,7 @@ export default function PartyPlayer() {
                       {isOpen ? 'Got it! ' : 'Locked in. '}Your answer: <b>{mine}</b>
                     </p>
                   ) : !isOpen ? (
-                    <p className="mt-4 rounded-xl bg-[#BFF3DC] px-4 py-3 text-[15px]">Time’s up for this one!</p>
+                    <p className="mt-4 rounded-xl bg-[#BFF3DC] px-4 py-3 text-[15px]">Answers are closed for this one.</p>
                   ) : null)}
               </>
             )}
