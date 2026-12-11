@@ -9,6 +9,7 @@ type HostData = { questionId: string | null; open: boolean; openedAt: number | n
 export default function PartyHost() {
   const [data, setData] = useState<HostData | null>(null);
   const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
   const [now, setNow] = useState(Date.now());
   const skew = useRef(0);
 
@@ -36,7 +37,11 @@ export default function PartyHost() {
   const act = async (body: Record<string, unknown>) => {
     setBusy(true);
     try {
-      await fetch('/api/party/host', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...body, v: 3 }) });
+      const res = await fetch('/api/party/host', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...body, v: 3 }) });
+      if (!res.ok) {
+        const j = await res.json().catch(() => ({}));
+        setErr(j.error || 'That didn’t go through, please try again or refresh the page');
+      } else setErr('');
       await load();
     } finally {
       setBusy(false);
@@ -76,6 +81,7 @@ export default function PartyHost() {
         Players open <b>/party</b> on their phones. Click <b>Next question</b> here at the same time as → on the Game Show. Answers stay open until you press ⏹ Stop answers. Nothing moves on by itself.
       </p>
 
+      {err && <p className="mb-4 rounded-xl bg-red-100 px-4 py-3 font-semibold text-red-800">{err}</p>}
       <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {PARTY_ROUNDS.map((r) => {
           const first = PARTY_QUESTIONS.find((x) => x.round === r)!;

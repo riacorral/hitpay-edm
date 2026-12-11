@@ -44,6 +44,8 @@ export const PARTY_PLAYERS: string[] = [
   "Raymond",
   "Ria",
   "Rizqi",
+  "Rose",
+  "Ryan",
   "Son",
   "Steph",
   "Taras",
