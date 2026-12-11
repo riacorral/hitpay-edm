@@ -1,7 +1,7 @@
 // Party game storage in a private Supabase Storage bucket, no DB tables needed.
 // Storage objects can be served stale by the CDN, so nothing is ever overwritten:
 // - state/<ms>.json and points/<ms>.json are new files per write; the newest name wins (list() is uncached).
-// - Answers live entirely in file names under ans/: "<qid>~<emailhash>~<ms>~<base64url(json{n,a,e})>".
+// - Answers live entirely in file names under ans/: "<qid>!<emailhash>!<ms>!<base64url(json{n,a,e})>".
 //   One list() call returns every answer, with no downloads.
 import { createHash } from 'crypto';
 import { createAdminClient } from '@/lib/supabase';
@@ -61,7 +61,8 @@ async function writeVersion(folder: string, value: unknown) {
   const name = `${pad(Date.now())}-${Math.random().toString(36).slice(2, 6)}.json`;
   const { error } = await s.upload(`${folder}/${name}`, JSON.stringify(value), { contentType: 'application/json' });
   if (error) throw error;
-  // keep the folder small: drop all but the newest 5 versions
+  // keep the folder small: now and then drop all but the newest 5 versions
+  if (Math.random() > 0.25) return;
   const { data } = await s.list(folder, { limit: 100, sortBy: { column: 'name', order: 'desc' } });
   const old = (data ?? []).slice(5).map((f) => `${folder}/${f.name}`);
   if (old.length) await s.remove(old);
@@ -77,13 +78,13 @@ const unb64 = (s: string) => JSON.parse(Buffer.from(s, 'base64url').toString('ut
 
 export async function addAnswer(qid: string, email: string, name: string, a: string) {
   const s = await storage();
-  const file = `ans/${qid}~${hash(email)}~${pad(Date.now())}~${b64({ n: name, a, e: email })}`;
+  const file = `ans/${qid}!${hash(email)}!${pad(Date.now())}!${b64({ n: name, a, e: email })}`;
   const { error } = await s.upload(file, '1', { contentType: 'text/plain' });
   if (error) throw error;
 }
 
 function parse(name: string): AnswerRow | null {
-  const [qid, , ts, enc] = name.split('~');
+  const [qid, , ts, enc] = name.split('!');
   if (!qid || !ts || !enc) return null;
   try {
     const o = unb64(enc);
@@ -101,7 +102,7 @@ export async function getAllAnswers(): Promise<AnswerRow[]> {
 /** This player's rows for one question. */
 export async function getMyAnswers(qid: string, email: string): Promise<AnswerRow[]> {
   const s = await storage();
-  const { data } = await s.list('ans', { limit: 100, search: `${qid}~${hash(email)}~` });
+  const { data } = await s.list('ans', { limit: 100, search: `${qid}!${hash(email)}!` });
   return (data ?? [])
     .map((f) => parse(f.name))
     .filter((x): x is AnswerRow => !!x && x.qid === qid)
