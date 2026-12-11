@@ -1,29 +1,37 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/lib/auth';
 import { findQuestion, pointsFor } from '@/lib/party';
-import { getAllPlayers, getPoints, getState, resetAll, setPoints, setState } from '@/lib/party-store';
+import { getAllAnswers, getPoints, getState, resetAll, setPoints, setState } from '@/lib/party-store';
 
 export const dynamic = 'force-dynamic';
 
-/** Host view: state, server time, and every answer with its points (auto-scored unless overridden). */
+/** Host view: state, server time, and each person's answer per question with points (auto unless overridden). */
 export async function GET() {
   const session = await auth();
   if (!session?.user?.email) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-  const [state, players, points] = await Promise.all([getState(), getAllPlayers(), getPoints()]);
+  const [state, rows, points] = await Promise.all([getState(), getAllAnswers(), getPoints()]);
   const opened = state.opened ?? {};
-  const answers = players.flatMap((p) =>
-    Object.entries(p.answers).map(([qid, v]) => {
-      const key = `${qid}|${p.email}`;
-      const q = findQuestion(qid);
-      const auto = q ? pointsFor(q, v.a, v.t, opened[qid]) : 0;
-      return { id: key, question_id: qid, name: p.name, answer: v.a, points: points[key] ?? auto, auto, t: v.t, openedAt: opened[qid] ?? null };
-    })
-  );
+  // one row per person per question: latest answer (buzz: first tap)
+  const pick = new Map<string, (typeof rows)[number]>();
+  for (const r of rows) {
+    const k = `${r.qid}|${r.email}`;
+    const q = findQuestion(r.qid);
+    const cur = pick.get(k);
+    if (!cur || (q?.kind === 'buzz' ? r.t < cur.t : r.t > cur.t)) pick.set(k, r);
+  }
+  const answers = [...pick.entries()].map(([key, v]) => {
+    const q = findQuestion(v.qid);
+    const auto = q ? pointsFor(q, v.a, v.t, opened[v.qid]) : 0;
+    return { id: key, question_id: v.qid, name: v.name, answer: v.a, points: points[key] ?? auto, auto, t: v.t, openedAt: opened[v.qid] ?? null };
+  });
   answers.sort((a, b) => a.t - b.t);
-  return NextResponse.json({ questionId: state.questionId, open: state.open, openedAt: state.openedAt ?? null, serverNow: Date.now(), answers });
+  return NextResponse.json(
+    { questionId: state.questionId, open: state.open, openedAt: state.openedAt ?? null, serverNow: Date.now(), answers },
+    { headers: { 'Cache-Control': 'no-store' } }
+  );
 }
 
-/** Host actions: set the question (opens it now), open/close, set points, reset everything. */
+/** Host actions: set the question (opens it now, or after a countdown), open/close, set points, reset. */
 export async function POST(req: NextRequest) {
   const session = await auth();
   if (!session?.user?.email) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -33,10 +41,10 @@ export async function POST(req: NextRequest) {
     const qid = body.questionId ?? null;
     if (qid !== null && !findQuestion(qid)) return NextResponse.json({ error: 'Unknown question' }, { status: 400 });
     const st = await getState();
-    const now = Date.now();
+    const at = Date.now() + Math.max(0, Math.min(10, Number(body.countdown) || 0)) * 1000;
     const opened = { ...(st.opened ?? {}) };
-    if (qid && body.open) opened[qid] = now;
-    await setState({ questionId: qid, open: !!body.open, openedAt: body.open ? now : st.openedAt, opened });
+    if (qid && body.open) opened[qid] = at;
+    await setState({ questionId: qid, open: !!body.open, openedAt: body.open ? at : st.openedAt, opened });
   } else if (body.action === 'points') {
     const points = await getPoints();
     points[String(body.id)] = Math.max(0, Math.min(5, Number(body.points) || 0));

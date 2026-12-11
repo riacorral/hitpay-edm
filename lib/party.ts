@@ -1,5 +1,5 @@
 // HitPay Christmas Party 2026 — solo game questions (phones answer at /party)
-// Timings match the Game Show's auto-run: answer window, then `hold` seconds before the next question.
+// Each question is open for `window` seconds from when the host opens it (Game Show shows the same 10s timer).
 export type PartyQuestion = {
   id: string;
   round: string;
@@ -61,8 +61,8 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
       "raymond",
       "ray"
     ],
-    "window": 20,
-    "hold": 4,
+    "window": 10,
+    "hold": null,
     "pts": 3
   },
   {
@@ -77,8 +77,8 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
       "kokpin",
       "kp"
     ],
-    "window": 20,
-    "hold": 4,
+    "window": 10,
+    "hold": null,
     "pts": 3
   },
   {
@@ -91,8 +91,8 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "aliases": [
       "paula"
     ],
-    "window": 20,
-    "hold": 4,
+    "window": 10,
+    "hold": null,
     "pts": 3
   },
   {
@@ -105,8 +105,8 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "aliases": [
       "maulana"
     ],
-    "window": 20,
-    "hold": 4,
+    "window": 10,
+    "hold": null,
     "pts": 3
   },
   {
@@ -120,8 +120,8 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
       "eve",
       "evelyn"
     ],
-    "window": 20,
-    "hold": 4,
+    "window": 10,
+    "hold": null,
     "pts": 3
   },
   {
@@ -135,8 +135,8 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
       "joseph",
       "josep"
     ],
-    "window": 20,
-    "hold": 4,
+    "window": 10,
+    "hold": null,
     "pts": 3
   },
   {
@@ -149,8 +149,8 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "aliases": [
       "thao"
     ],
-    "window": 20,
-    "hold": 4,
+    "window": 10,
+    "hold": null,
     "pts": 3
   },
   {
@@ -163,8 +163,8 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "aliases": [
       "bell"
     ],
-    "window": 20,
-    "hold": 4,
+    "window": 10,
+    "hold": null,
     "pts": 3
   },
   {
@@ -177,8 +177,8 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "aliases": [
       "nitin"
     ],
-    "window": 20,
-    "hold": 4,
+    "window": 10,
+    "hold": null,
     "pts": 3
   },
   {
@@ -191,8 +191,8 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "aliases": [
       "carlos"
     ],
-    "window": 20,
-    "hold": 4,
+    "window": 10,
+    "hold": null,
     "pts": 3
   },
   {
@@ -206,8 +206,8 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
       "mikaela",
       "mika"
     ],
-    "window": 20,
-    "hold": 4,
+    "window": 10,
+    "hold": null,
     "pts": 3
   },
   {
@@ -222,8 +222,8 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
       "shi tong",
       "shitong"
     ],
-    "window": 20,
-    "hold": 4,
+    "window": 10,
+    "hold": null,
     "pts": 3
   },
   {
@@ -237,8 +237,8 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
       "paul",
       "preetpall"
     ],
-    "window": 20,
-    "hold": 4,
+    "window": 10,
+    "hold": null,
     "pts": 3
   },
   {
@@ -251,8 +251,8 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "aliases": [
       "lana"
     ],
-    "window": 20,
-    "hold": 4,
+    "window": 10,
+    "hold": null,
     "pts": 3
   },
   {
@@ -265,8 +265,8 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "aliases": [
       "son"
     ],
-    "window": 20,
-    "hold": 4,
+    "window": 10,
+    "hold": null,
     "pts": 3
   },
   {
@@ -279,8 +279,8 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "aliases": [
       "rose"
     ],
-    "window": 20,
-    "hold": 4,
+    "window": 10,
+    "hold": null,
     "pts": 3
   },
   {
@@ -293,8 +293,8 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "aliases": [
       "bidya"
     ],
-    "window": 20,
-    "hold": 4,
+    "window": 10,
+    "hold": null,
     "pts": 3
   },
   {
@@ -307,8 +307,8 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "aliases": [
       "taras"
     ],
-    "window": 20,
-    "hold": 4,
+    "window": 10,
+    "hold": null,
     "pts": 3
   },
   {
@@ -321,8 +321,8 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "aliases": [
       "michelle"
     ],
-    "window": 20,
-    "hold": 4,
+    "window": 10,
+    "hold": null,
     "pts": 3
   },
   {
@@ -335,8 +335,8 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "aliases": [
       "quy"
     ],
-    "window": 20,
-    "hold": 4,
+    "window": 10,
+    "hold": null,
     "pts": 3
   },
   {
@@ -349,8 +349,8 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "aliases": [
       "thaisa"
     ],
-    "window": 20,
-    "hold": 4,
+    "window": 10,
+    "hold": null,
     "pts": 3
   },
   {
@@ -363,8 +363,8 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "aliases": [
       "agfa"
     ],
-    "window": 20,
-    "hold": 4,
+    "window": 10,
+    "hold": null,
     "pts": 3
   },
   {
@@ -377,8 +377,8 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "aliases": [
       "rizqi"
     ],
-    "window": 20,
-    "hold": 4,
+    "window": 10,
+    "hold": null,
     "pts": 3
   },
   {
@@ -391,8 +391,8 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "aliases": [
       "ryan"
     ],
-    "window": 20,
-    "hold": 4,
+    "window": 10,
+    "hold": null,
     "pts": 3
   },
   {
@@ -405,8 +405,8 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "aliases": [
       "almas"
     ],
-    "window": 20,
-    "hold": 4,
+    "window": 10,
+    "hold": null,
     "pts": 3
   },
   {
@@ -421,8 +421,8 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
       "bankorh",
       "bk"
     ],
-    "window": 20,
-    "hold": 4,
+    "window": 10,
+    "hold": null,
     "pts": 3
   },
   {
@@ -435,8 +435,8 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "aliases": [
       "aditya"
     ],
-    "window": 20,
-    "hold": 4,
+    "window": 10,
+    "hold": null,
     "pts": 3
   },
   {
@@ -455,7 +455,7 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     ],
     "answer": "A",
     "window": 10,
-    "hold": 8,
+    "hold": null,
     "pts": 1
   },
   {
@@ -474,7 +474,7 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     ],
     "answer": "B",
     "window": 10,
-    "hold": 8,
+    "hold": null,
     "pts": 1
   },
   {
@@ -493,7 +493,7 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     ],
     "answer": "C",
     "window": 10,
-    "hold": 8,
+    "hold": null,
     "pts": 1
   },
   {
@@ -512,7 +512,7 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     ],
     "answer": "B",
     "window": 10,
-    "hold": 4,
+    "hold": null,
     "pts": 1
   },
   {
@@ -531,7 +531,7 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     ],
     "answer": "A",
     "window": 10,
-    "hold": 8,
+    "hold": null,
     "pts": 1
   },
   {
@@ -550,7 +550,7 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     ],
     "answer": "D",
     "window": 10,
-    "hold": 8,
+    "hold": null,
     "pts": 1
   },
   {
@@ -569,7 +569,7 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     ],
     "answer": "A",
     "window": 10,
-    "hold": 8,
+    "hold": null,
     "pts": 1
   },
   {
@@ -588,7 +588,7 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     ],
     "answer": "D",
     "window": 10,
-    "hold": 4,
+    "hold": null,
     "pts": 1
   },
   {
@@ -607,7 +607,7 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     ],
     "answer": "C",
     "window": 10,
-    "hold": 4,
+    "hold": null,
     "pts": 1
   },
   {
@@ -626,7 +626,7 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     ],
     "answer": "B",
     "window": 10,
-    "hold": 4,
+    "hold": null,
     "pts": 1
   },
   {
@@ -645,7 +645,7 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     ],
     "answer": "A",
     "window": 10,
-    "hold": 4,
+    "hold": null,
     "pts": 1
   },
   {
@@ -664,7 +664,7 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     ],
     "answer": "D",
     "window": 10,
-    "hold": 4,
+    "hold": null,
     "pts": 1
   },
   {
@@ -683,7 +683,7 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     ],
     "answer": "B",
     "window": 10,
-    "hold": 4,
+    "hold": null,
     "pts": 1
   },
   {
@@ -702,7 +702,7 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     ],
     "answer": "C",
     "window": 10,
-    "hold": 4,
+    "hold": null,
     "pts": 1
   },
   {
@@ -721,7 +721,7 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     ],
     "answer": "B",
     "window": 10,
-    "hold": 8,
+    "hold": null,
     "pts": 1
   },
   {
@@ -740,7 +740,7 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     ],
     "answer": "C",
     "window": 10,
-    "hold": 4,
+    "hold": null,
     "pts": 1
   },
   {
@@ -759,7 +759,7 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     ],
     "answer": "A",
     "window": 10,
-    "hold": 4,
+    "hold": null,
     "pts": 1
   },
   {
@@ -778,7 +778,7 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     ],
     "answer": "D",
     "window": 10,
-    "hold": 4,
+    "hold": null,
     "pts": 1
   },
   {
@@ -790,7 +790,7 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "emoji": "🕷️🧑🕸️",
     "answer": "Spider-Man",
     "window": 10,
-    "hold": 4,
+    "hold": null,
     "pts": 1
   },
   {
@@ -802,7 +802,7 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "emoji": "❄️👸⛄",
     "answer": "Frozen",
     "window": 10,
-    "hold": 4,
+    "hold": null,
     "pts": 1
   },
   {
@@ -814,7 +814,7 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "emoji": "🚢🧊💔",
     "answer": "Titanic",
     "window": 10,
-    "hold": 4,
+    "hold": null,
     "pts": 1
   },
   {
@@ -826,7 +826,7 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "emoji": "🤠🚀🧸",
     "answer": "Toy Story",
     "window": 10,
-    "hold": 4,
+    "hold": null,
     "pts": 1
   },
   {
@@ -838,7 +838,7 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "emoji": "🏠👦😱",
     "answer": "Home Alone",
     "window": 10,
-    "hold": 4,
+    "hold": null,
     "pts": 1
   },
   {
@@ -850,7 +850,7 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "emoji": "🦁👑🌅",
     "answer": "The Lion King",
     "window": 10,
-    "hold": 4,
+    "hold": null,
     "pts": 2
   },
   {
@@ -862,7 +862,7 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "emoji": "🐠🔍🌊",
     "answer": "Finding Nemo",
     "window": 10,
-    "hold": 4,
+    "hold": null,
     "pts": 2
   },
   {
@@ -874,7 +874,7 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "emoji": "🦖🏝️🚙",
     "answer": "Jurassic Park",
     "window": 10,
-    "hold": 4,
+    "hold": null,
     "pts": 2
   },
   {
@@ -886,7 +886,7 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "emoji": "💚😾🎄",
     "answer": "The Grinch",
     "window": 10,
-    "hold": 4,
+    "hold": null,
     "pts": 2
   },
   {
@@ -898,7 +898,7 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "emoji": "🧝🗽🎄",
     "answer": "Elf",
     "window": 10,
-    "hold": 4,
+    "hold": null,
     "pts": 2
   },
   {
@@ -910,7 +910,7 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "emoji": "🎅🚂🔔",
     "answer": "The Polar Express",
     "window": 10,
-    "hold": 4,
+    "hold": null,
     "pts": 3
   },
   {
@@ -922,7 +922,7 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "emoji": "🐀👨‍🍳🇫🇷",
     "answer": "Ratatouille",
     "window": 10,
-    "hold": 4,
+    "hold": null,
     "pts": 3
   },
   {
@@ -934,7 +934,7 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "emoji": "🎃💀🎄",
     "answer": "The Nightmare Before Christmas",
     "window": 10,
-    "hold": 4,
+    "hold": null,
     "pts": 3
   },
   {
@@ -946,7 +946,7 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "emoji": "🧙💍🌋",
     "answer": "The Lord of the Rings",
     "window": 10,
-    "hold": 4,
+    "hold": null,
     "pts": 3
   },
   {
@@ -958,7 +958,7 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "emoji": "🍫🏭🎫",
     "answer": "Charlie and the Chocolate Factory",
     "window": 10,
-    "hold": 4,
+    "hold": null,
     "pts": 3
   },
   {
@@ -970,7 +970,7 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "emoji": "🦸‍♂️🦸‍♀️🦸 🛡️🔨🕷️ 🤝😱 👨‍⚕️💚😈 📅💥🌍🔥",
     "answer": "Avengers: Doomsday",
     "window": 10,
-    "hold": 4,
+    "hold": null,
     "pts": 1
   },
   {
@@ -980,7 +980,7 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "kind": "buzz",
     "prompt": "Know it? Tap to sing!",
     "answer": "All I Want for Christmas Is You – Mariah Carey",
-    "window": 60,
+    "window": 600,
     "hold": null,
     "pts": 0
   },
@@ -991,7 +991,7 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "kind": "buzz",
     "prompt": "Know it? Tap to sing!",
     "answer": "Last Christmas – Wham!",
-    "window": 60,
+    "window": 600,
     "hold": null,
     "pts": 0
   },
@@ -1002,7 +1002,7 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "kind": "buzz",
     "prompt": "Know it? Tap to sing!",
     "answer": "Jingle Bell Rock – Bobby Helms",
-    "window": 60,
+    "window": 600,
     "hold": null,
     "pts": 0
   },
@@ -1013,7 +1013,7 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "kind": "buzz",
     "prompt": "Know it? Tap to sing!",
     "answer": "Rockin’ Around the Christmas Tree – Miley Cyrus (original: Brenda Lee)",
-    "window": 60,
+    "window": 600,
     "hold": null,
     "pts": 0
   },
@@ -1024,7 +1024,7 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "kind": "buzz",
     "prompt": "Know it? Tap to sing!",
     "answer": "Santa Tell Me – Ariana Grande",
-    "window": 60,
+    "window": 600,
     "hold": null,
     "pts": 0
   },
@@ -1035,7 +1035,7 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "kind": "buzz",
     "prompt": "Know it? Tap to sing!",
     "answer": "Have Yourself a Merry Little Christmas – The Jackson 5",
-    "window": 60,
+    "window": 600,
     "hold": null,
     "pts": 0
   },
@@ -1046,7 +1046,7 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "kind": "buzz",
     "prompt": "Know it? Tap to sing!",
     "answer": "It’s Beginning to Look a Lot Like Christmas – Michael Bublé",
-    "window": 60,
+    "window": 600,
     "hold": null,
     "pts": 0
   },
@@ -1057,7 +1057,7 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "kind": "buzz",
     "prompt": "Know it? Tap to sing!",
     "answer": "Underneath the Tree – Kelly Clarkson",
-    "window": 60,
+    "window": 600,
     "hold": null,
     "pts": 0
   },
@@ -1068,7 +1068,7 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "kind": "buzz",
     "prompt": "Know it? Tap to sing!",
     "answer": "Mistletoe – Justin Bieber",
-    "window": 60,
+    "window": 600,
     "hold": null,
     "pts": 0
   },
@@ -1079,7 +1079,7 @@ export const PARTY_QUESTIONS: PartyQuestion[] = [
     "kind": "buzz",
     "prompt": "Know it? Tap to sing!",
     "answer": "Christmas Tree Farm – Taylor Swift",
-    "window": 60,
+    "window": 600,
     "hold": null,
     "pts": 0
   }
@@ -1103,11 +1103,11 @@ export function isCorrect(q: PartyQuestion, answer: string): boolean {
   return false;
 }
 
-/** Points a correct answer earns. Tiles pay by how many tiles were open when it was sent (one flips every 2s). */
+/** Points a correct answer earns. Tiles pay by how many tiles were open when it was sent (one flips every second). */
 export function pointsFor(q: PartyQuestion, answer: string, sentAt: number, openedAt: number | undefined): number {
   if (!isCorrect(q, answer)) return 0;
   if (q.round === 'R4 Tiles') {
-    const open = Math.max(0, Math.floor((sentAt - (openedAt ?? sentAt)) / 2000));
+    const open = Math.max(0, Math.floor((sentAt - (openedAt ?? sentAt)) / 1000));
     return open <= 3 ? 3 : open <= 6 ? 2 : 1;
   }
   return q.pts;

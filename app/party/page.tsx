@@ -88,7 +88,8 @@ export default function PartyPlayer() {
   const q = findQuestion(state?.questionId);
   const mine = state?.mine?.answer;
   const left = q && state?.openedAt ? Math.max(0, Math.ceil((state.openedAt + q.window * 1000 - (now + skew.current)) / 1000)) : 0;
-  const isOpen = !!(q && state?.open && left > 0);
+  const startsIn = q && state?.open && state.openedAt ? Math.ceil((state.openedAt - (now + skew.current)) / 1000) : 0;
+  const isOpen = !!(q && state?.open && startsIn <= 0 && left > 0);
 
   return (
     <main className="min-h-screen bg-[#2465DE] text-white">
@@ -122,6 +123,12 @@ export default function PartyPlayer() {
             </p>
             {!state ? (
               <p className="py-16 text-center text-2xl font-bold">Connecting…</p>
+            ) : q && state.open && startsIn > 0 ? (
+              <div className="py-12 text-center">
+                <p className="text-xs font-extrabold uppercase tracking-[0.15em] text-[#2465DE]">{q.round.replace(/^R\d /, '')} starting</p>
+                <p className="mt-2 text-2xl font-bold">Get ready!</p>
+                <p className="mt-4 text-[140px] font-extrabold leading-none text-[#2465DE] tabular-nums">{startsIn}</p>
+              </div>
             ) : !q || !isOpen ? (
               <div className="py-16 text-center">
                 <p className="text-2xl font-bold leading-snug">
@@ -143,13 +150,12 @@ export default function PartyPlayer() {
                 <div className="mb-1 flex items-center justify-between gap-3">
                   <p className="text-xs font-extrabold uppercase tracking-[0.15em] text-[#2465DE]">{q.title}</p>
                   <span
-                    className={`min-w-[64px] rounded-full px-3 py-1 text-center text-lg font-extrabold tabular-nums ${isOpen ? (left <= 3 ? 'bg-red-600 text-white' : 'bg-[#FFE76A]') : 'bg-gray-200'}`}
+                    className={`min-w-[84px] rounded-full px-4 py-2 text-center text-3xl font-extrabold tabular-nums ${isOpen ? (left <= 3 ? 'bg-red-600 text-white' : 'bg-[#FFE76A]') : 'bg-gray-200'}`}
                   >
                     {isOpen ? `${left}s` : 'Time!'}
                   </span>
                 </div>
-                <h1 className="mb-4 text-3xl font-extrabold leading-tight">{q.prompt}</h1>
-                {q.emoji && <p className="mb-4 text-4xl leading-snug">{q.emoji}</p>}
+                <h1 className="mb-4 text-3xl font-extrabold leading-tight">{q.kind === 'choice' ? q.prompt : q.kind === 'buzz' ? 'Know this song?' : q.prompt}</h1>
 
                 {q.kind === 'choice' && q.choices ? (
                   <>
