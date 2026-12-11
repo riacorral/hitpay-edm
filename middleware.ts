@@ -8,7 +8,10 @@ export default auth((req) => {
   const isApiAuth = path.startsWith('/api/auth');
 
   if (!isAuthenticated && !isAuthPath && !isApiAuth) {
-    return NextResponse.redirect(new URL('/auth/signin', req.url));
+    const signin = new URL('/auth/signin', req.url);
+    // Party players should land back on /party after signing in
+    if (path.startsWith('/party')) signin.searchParams.set('callbackUrl', path);
+    return NextResponse.redirect(signin);
   }
   return NextResponse.next();
 });
