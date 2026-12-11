@@ -35,6 +35,9 @@ export default function PartyHost() {
   }, [load]);
 
   const act = async (body: Record<string, unknown>) => {
+    try {
+      navigator.vibrate?.(30);
+    } catch {}
     setBusy(true);
     try {
       const res = await fetch('/api/party/host', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...body, v: 3 }) });
@@ -78,31 +81,13 @@ export default function PartyHost() {
     <main className="mx-auto max-w-5xl p-6 text-[#0E2859]">
       <h1 className="mb-1 text-2xl font-extrabold">Party host · phone answers</h1>
       <p className="mb-5 text-sm text-gray-600">
-        Players open <b>/party</b> on their phones. Click <b>Next question</b> here at the same time as → on the Game Show. Answers stay open until you press ⏹ Stop answers. Nothing moves on by itself.
+        Players open <b>/party</b> on their phones. Each question: <b>Next question</b> (with → on the Game Show), players answer, then <b>⏹ Stop answers</b> sends phones back to the Hang tight screen.
       </p>
 
       {err && <p className="mb-4 rounded-xl bg-red-100 px-4 py-3 font-semibold text-red-800">{err}</p>}
-      <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        {PARTY_ROUNDS.map((r) => {
-          const first = PARTY_QUESTIONS.find((x) => x.round === r)!;
-          return (
-            <button
-              key={r}
-              disabled={busy}
-              onClick={() => {
-                act({ action: 'set', questionId: first.id, open: true });
-              }}
-              className="min-h-[72px] rounded-2xl bg-[#2465DE] px-4 text-left font-bold text-white"
-            >
-              ▶ Start
-              <span className="block text-sm font-semibold opacity-90">{first.title.split(' · ')[0]}</span>
-            </button>
-          );
-        })}
-      </div>
       <div className="mb-4 flex flex-wrap items-center gap-2">
         <select
-          className="min-h-[44px] rounded-xl border border-gray-300 bg-white px-3"
+          className="min-h-[44px] rounded-xl border border-gray-300 bg-white px-3 cursor-pointer transition active:scale-95 disabled:cursor-wait disabled:opacity-60"
           value={data?.questionId ?? ''}
           onChange={(e) => (e.target.value ? act({ action: 'set', questionId: e.target.value, open: true }) : act({ action: 'set', questionId: null, open: false }))}
         >
@@ -113,17 +98,17 @@ export default function PartyHost() {
             </option>
           ))}
         </select>
-        <button disabled={busy} onClick={() => go(idx - 1)} className="min-h-[44px] rounded-xl border border-gray-300 bg-white px-4 font-semibold">
+        <button disabled={busy} onClick={() => go(idx - 1)} className="min-h-[44px] rounded-xl border border-gray-300 bg-white px-4 font-semibold cursor-pointer transition active:scale-95 disabled:cursor-wait disabled:opacity-60">
           ← Prev question
         </button>
-        <button disabled={busy} onClick={() => go(idx + 1)} className="min-h-[44px] rounded-xl bg-[#2465DE] px-4 font-semibold text-white">
+        <button disabled={busy} onClick={() => go(idx + 1)} className="min-h-[44px] rounded-xl bg-[#2465DE] px-4 font-semibold text-white cursor-pointer transition active:scale-95 disabled:cursor-wait disabled:opacity-60">
           Next question →
         </button>
         {q && (
           <button
             disabled={busy}
             onClick={() => act({ action: 'set', questionId: q.id, open: !data?.open })}
-            className={`min-h-[44px] rounded-xl px-4 font-semibold ${data?.open ? 'bg-[#FFE76A]' : 'bg-gray-200'}`}
+            className={`min-h-[44px] rounded-xl px-4 font-semibold ${data?.open ? 'bg-[#FFE76A]' : 'bg-gray-200'} cursor-pointer transition active:scale-95 disabled:cursor-wait disabled:opacity-60`}
           >
             {data?.open ? '⏹ Stop answers' : '▶ Reopen answers'}
           </button>
@@ -162,7 +147,7 @@ export default function PartyHost() {
                       <button
                         key={p}
                         onClick={() => act({ action: 'points', id: a.id, points: p })}
-                        className={`h-9 w-9 rounded-lg text-sm font-bold ${a.points === p ? 'bg-[#2465DE] text-white' : 'bg-gray-100'}`}
+                        className={`h-9 w-9 cursor-pointer rounded-lg text-sm font-bold transition active:scale-90 ${a.points === p ? 'bg-[#2465DE] text-white' : 'bg-gray-100'}`}
                       >
                         {p}
                       </button>
